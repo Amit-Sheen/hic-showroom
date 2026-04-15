@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>How to Use — HiC Showroom</title>
+  <meta name="description" content="Learn how to add HiC web components to your site.">
+  <link rel="stylesheet" href="styles/main.css">
+</head>
+
+<body>
+  <a href="#main" class="skip-link">Skip to content</a>
+
+  <header class="site-header">
+    <a href="index.html" class="site-logo">Hi<span>C</span></a>
+    <nav>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="Toggle navigation">
+        ☰
+      </button>
+      <ul class="nav-list">
+        <li><a href="index.html" data-nav="home">Home</a></li>
+        <li><a href="showroom.html" data-nav="showroom">Showroom</a></li>
+        <li><a href="howto.html" data-nav="howto">How to Use</a></li>
+        <li><a href="contribute.html" data-nav="contribute">Contribute</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <div class="page-header">
+      <div class="container">
+        <h1>How to Use</h1>
+        <p>Add visual effects to your site in minutes. Pick a component, import it, and wrap your content.</p>
+      </div>
+    </div>
+
+    <div class="container">
+      <section>
+        <h2>1. Import the Component</h2>
+        <p>Each component is a self-contained ES module that registers itself as a custom element. Just import it and
+          it's ready to use.</p>
+
+        <p>The easiest way is to import the component directly from the CDN:</p>
+        <pre><code>import 'https://esm.sh/hic-components/component-name';</code></pre>
+
+        <p>Or load it as a script tag:</p>
+        <pre><code>&lt;script type="module" src="https://esm.sh/hic-components/component-name"&gt;&lt;/script&gt;</code></pre>
+
+        <p>You can also install the library locally via npm:</p>
+        <pre><code>npm install hic-components</code></pre>
+        <pre><code>import 'hic-components/component-name';</code></pre>
+      </section>
+
+      <section>
+        <h2>2. Use It in Your HTML</h2>
+        <p>Wrap any content with the component tag. The effect will be applied to everything inside.</p>
+        <pre><code>&lt;wobbly-cursor&gt;
+            &lt;!-- your content here --&gt;
+            &lt;h1&gt;Hello World&lt;/h1&gt;
+            &lt;p&gt;This content now has the wobbly cursor effect.&lt;/p&gt;
+            &lt;/wobbly-cursor&gt;</code></pre>
+      </section>
+
+      <section>
+        <h2>3. That's It</h2>
+        <p>No configuration required. The component handles everything — canvas setup, shaders, and event listeners.
+          Browse the <a href="showroom.html">Showroom</a> to discover all available components and find the one you
+          like.</p>
+      </section>
+
+      <section>
+        <h2>Requirements</h2>
+        <p>HiC components rely on the HTML-in-Canvas API. Make sure you are using a browser that supports it.</p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2026 HiC Showroom. Built with the HTML-in-Canvas API.</p>
+    </div>
+  </footer>
+
+  <script src="scripts/hic-check.js"></script>
+  <script src="scripts/nav.js"></script>
+</body>
+
+</html>

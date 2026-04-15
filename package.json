@@ -1,0 +1,29 @@
+{
+    "name": "hic-components",
+    "version": "0.1.0",
+    "description": "A collection of HiC web components — visual effects you can drop into any page.",
+    "type": "module",
+    "exports": {
+        "./*": "./components/*/index.js"
+    },
+    "files": [
+        "components/*/index.js"
+    ],
+    "keywords": [
+        "web-components",
+        "custom-elements",
+        "hic",
+        "webgl",
+        "visual-effects"
+    ],
+    "author": "Amit Sheen",
+    "license": "MIT",
+    "homepage": "https://HiCshowroom.com",
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/Amit-Sheen/hic-showroom.git"
+    },
+    "bugs": {
+        "url": "https://github.com/Amit-Sheen/hic-showroom/issues"
+    }
+}

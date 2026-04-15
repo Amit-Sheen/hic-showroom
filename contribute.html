@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contribute — HiC Showroom</title>
+  <meta name="description" content="Learn how to submit your own HTML-in-Canvas effects to the HiC Showroom gallery.">
+  <link rel="stylesheet" href="styles/main.css">
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to content</a>
+
+  <header class="site-header">
+    <a href="index.html" class="site-logo">Hi<span>C</span></a>
+    <nav>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="Toggle navigation">
+        ☰
+      </button>
+      <ul class="nav-list">
+        <li><a href="index.html" data-nav="home">Home</a></li>
+        <li><a href="showroom.html" data-nav="showroom">Showroom</a></li>
+        <li><a href="howto.html" data-nav="howto">How to Use</a></li>
+        <li><a href="contribute.html" data-nav="contribute">Contribute</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <div class="page-header">
+      <div class="container">
+        <h1>Contribute</h1>
+        <p>Want to showcase your own effect? Here's how to get it into the Showroom.</p>
+      </div>
+    </div>
+
+    <div class="container">
+      <section>
+        <h2>Overview</h2>
+        <p>HiC Showroom is open source. You can add your own HTML-in-Canvas component by opening a pull request on <a href="https://github.com/ASmallFactory/hic-showroom" target="_blank" rel="noopener">GitHub</a>.</p>
+      </section>
+
+      <section>
+        <h2>Step 1 — Fork &amp; Clone</h2>
+        <p>Fork the repository and clone it locally.</p>
+        <pre><code>git clone https://github.com/YOUR-USERNAME/hic-showroom.git</code></pre>
+      </section>
+
+      <section>
+        <h2>Step 2 — Create Your Component Folder</h2>
+        <p>Add a new folder under <code>components/</code> with your component's tag name (e.g. <code>components/my-effect/</code>).</p>
+        <p>Required files:</p>
+        <ul>
+          <li><strong>index.js</strong> — Your web component class. Must export the class and register the custom element.</li>
+          <li><strong>demo.html</strong> — A standalone HTML page that showcases the effect.</li>
+          <li><strong>style.css</strong> — Styles for the demo content inside the component.</li>
+          <li><strong>instructions.md</strong> — Usage documentation displayed in the Showroom (see below).</li>
+        </ul>
+        <p>You can include additional files if your component needs them (images, extra scripts, etc.).</p>
+      </section>
+
+      <section>
+        <h2>Step 3 — Register in the Showroom</h2>
+        <p>Add an entry for your component in <code>showroom-data.js</code>:</p>
+        <pre><code>{
+  id: 'my-effect',
+  name: 'My Effect',
+  author: 'Your Name',
+  description: 'A short description of the visual effect.'
+}</code></pre>
+      </section>
+
+      <section>
+        <h2>Step 4 — Open a Pull Request</h2>
+        <p>Push your branch and open a PR against the main repository. That's it!</p>
+      </section>
+
+      <section>
+        <h2>Writing instructions.md</h2>
+        <p>This file is rendered in the Showroom alongside your component's live preview. Make it useful for someone who wants to use your component on their own site.</p>
+        <p>Include the following:</p>
+        <ul>
+          <li><strong>Component name</strong> — as a heading.</li>
+          <li><strong>Author</strong> — your name or handle.</li>
+          <li><strong>What it does</strong> — a brief description of the visual effect.</li>
+          <li><strong>Usage example</strong> — a minimal HTML snippet showing how to use the component tag.</li>
+          <li><strong>External dependencies</strong> — if your component requires any external library (e.g. Three.js), list the CDN link and explain why it's needed.</li>
+          <li><strong>Configurable options</strong> — if your component accepts attributes or has adjustable parameters, document them.</li>
+        </ul>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2026 HiC Showroom. Built with the HTML-in-Canvas API.</p>
+    </div>
+  </footer>
+
+  <script src="scripts/hic-check.js"></script>
+  <script src="scripts/nav.js"></script>
+</body>
+</html>

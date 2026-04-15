@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Browser Not Supported — HiC Showroom</title>
+  <meta name="description" content="Your browser does not support the HTML-in-Canvas API required by HiC Showroom.">
+  <link rel="stylesheet" href="styles/main.css">
+  <link rel="stylesheet" href="styles/pages/unsupported.css">
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container">
+      <a href="index.html" class="site-logo">Hi<span>C</span></a>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <div class="unsupported">
+        <div class="unsupported-icon" aria-hidden="true">
+          <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"/>
+            <line x1="12" y1="8" x2="12" y2="12"/>
+            <line x1="12" y1="16" x2="12.01" y2="16"/>
+          </svg>
+        </div>
+        <h1>Browser Not Supported</h1>
+        <p class="unsupported-lead">
+          HiC Showroom requires the <strong>HTML-in-Canvas API</strong>, which is not available in your current browser.
+        </p>
+        <div class="unsupported-details">
+          <h2>What can you do?</h2>
+          <ul>
+            <li>Update your browser to the latest version</li>
+            <li>Try a Chromium-based browser (Chrome, Edge, Arc, Brave)</li>
+            <li>Check <a href="https://caniuse.com" target="_blank" rel="noopener">caniuse.com</a> for current support status</li>
+          </ul>
+        </div>
+        <p class="unsupported-browser-info" id="browser-info"></p>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2026 HiC Showroom. Built with the HTML-in-Canvas API.</p>
+    </div>
+  </footer>
+
+  <script src="scripts/unsupported.js"></script>
+</body>
+</html>

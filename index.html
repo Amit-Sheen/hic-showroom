@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HiC Showroom — HTML-in-Canvas Web Components</title>
+    <meta name="description"
+        content="Explore stunning web components built with the HTML-in-Canvas API. Interactive effects, zero friction, ready to embed.">
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/pages/home.css">
+
+    <script type="module" src="./components/wobbly-cursor/index.js"></script>
+</head>
+
+<body>
+    <a href="#main" class="button skip-link">Skip to content</a>
+
+    <header class="site-header">
+        <a href="index.html" class="site-logo">Hi<span>C</span></a>
+        <nav>
+            <button class="nav-toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="Toggle navigation">
+                ☰
+            </button>
+            <ul class="nav-list">
+                <li><a href="index.html" data-nav="home">Home</a></li>
+                <li><a href="showroom.html" data-nav="showroom">Showroom</a></li>
+                <li><a href="howto.html" data-nav="howto">How to Use</a></li>
+                <li><a href="contribute.html" data-nav="contribute">Contribute</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <wobbly-cursor id="main">
+        <div class="hero">
+            <section>
+                <h1 class="hero-title">The Web Is Fun Again!</h1>
+                <p class="hero-subtitle">
+                    The <strong>HiC Showroom</strong> is a collection of interactive web components built with the revolutionary <strong><a href="https://github.com/WICG/html-in-canvas" class="link" target="_blank" rel="noopener noreferrer">HTML-in-Canvas API</a></strong>.
+                    The API allows developers to render HTML content directly onto a canvas, unlocking new possibilities for performance and creativity that were previously impossible with traditional DOM rendering.
+                </p>
+                <p>
+                    Each effect is a self-contained custom web component that can be imported and dropped into any page with a single line of code.
+                </p>
+                <a href="showroom.html" class="button">
+                    Explore the Showroom ⇾
+                </a>
+            </section>
+        </div>
+    </wobbly-cursor>
+
+    <footer class="site-footer">
+        <p>The HiC Showroom. Built with ❤ for the HTML-in-Canvas API.</p>
+    </footer>
+
+    <script src="scripts/hic-check.js"></script>
+    <script src="scripts/nav.js"></script>
+</body>
+
+</html>
