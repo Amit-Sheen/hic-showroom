@@ -41,10 +41,10 @@ export class WobblyCursor extends HTMLElement {
         const canvas = this._canvas;
         const gl = canvas.getContext('webgl2');
 
-        const sliders = {
-            "rippleSize": { value: 240 },
-            "effectStrength": { value: 1 },
-        };
+        const tintAttr = canvas.getAttribute('data-tint');
+        const tint = tintAttr ? tintAttr.split(',').map(Number) : [0.18, 0.45, 1.0];
+        const rippleSize = parseFloat(canvas.getAttribute('data-size')) || 240;
+        const effectStrength = Math.pow((parseFloat(canvas.getAttribute('data-strength')) || 100) / 100, 3);
 
         // 1. Shaders
         const vsSource = `
@@ -61,6 +61,7 @@ export class WobblyCursor extends HTMLElement {
             uniform vec2 uResolution;
             uniform float uRippleSize;
             uniform float uEffectStrength;
+            uniform vec3 uTint;
 
             void main() { 
                 vec2 toPx = (v - uMouse) * uResolution;
@@ -79,7 +80,7 @@ export class WobblyCursor extends HTMLElement {
 
                 // Subtle edge glow around the ripple ring for extra clarity.
                 float ring = exp(-abs(dist - 0.12) * 60.0) * (0.2 + uMove * 0.7) * uEffectStrength;
-                vec3 ringTint = vec3(0.18, 0.45, 1.0) * ring;
+                vec3 ringTint = uTint * ring;
                 gl_FragColor = vec4(c.rgb + ringTint, c.a);
             }
         `;
@@ -108,6 +109,7 @@ export class WobblyCursor extends HTMLElement {
         const resolutionLocation = gl.getUniformLocation(program, 'uResolution');
         const rippleSizeLocation = gl.getUniformLocation(program, 'uRippleSize');
         const effectStrengthLocation = gl.getUniformLocation(program, 'uEffectStrength');
+        const tintLocation = gl.getUniformLocation(program, 'uTint');
 
         // 4. Texture & Blending
         gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
@@ -152,8 +154,9 @@ export class WobblyCursor extends HTMLElement {
             gl.uniform1f(timeLocation, elapsed);
             gl.uniform1f(moveLocation, moveStrength);
             gl.uniform2f(resolutionLocation, canvas.width, canvas.height);
-            gl.uniform1f(rippleSizeLocation, sliders.rippleSize.value);
-            gl.uniform1f(effectStrengthLocation, sliders.effectStrength.value);
+            gl.uniform1f(rippleSizeLocation, rippleSize);
+            gl.uniform1f(effectStrengthLocation, effectStrength);
+            gl.uniform3f(tintLocation, tint[0], tint[1], tint[2]);
             gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
 
             moveStrength *= 0.93;

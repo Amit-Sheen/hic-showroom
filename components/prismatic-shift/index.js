@@ -41,9 +41,8 @@ export class PrismaticShift extends HTMLElement {
         const canvas = this._canvas;
         const gl = canvas.getContext('webgl2');
 
-        const sliders = {
-            "effectStrength": { value: 2 },
-        };
+        // const effectStrength = Math.pow((parseFloat(canvas.getAttribute('data-strength')) || 100) / 80, 3);
+        const effectStrength = (parseFloat(canvas.getAttribute('data-strength')) || 10) / 10;
 
         // 1. Shaders
         const vsSource = `
@@ -65,6 +64,7 @@ export class PrismaticShift extends HTMLElement {
             uniform vec2 uMouse;
             uniform float uMouseActive;
             uniform float uEffectStrength;
+            uniform vec2 uResolution;
 
             float hash(vec2 p) {
                 return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453123);
@@ -121,9 +121,10 @@ export class PrismaticShift extends HTMLElement {
                 vec2 mouseDir = mouseDist > 0.0001 ? (md / mouseDist) : vec2(0.0);
                 vec2 mouseSplit = mouseDir * (0.004 + 0.008 * mouseAtt);
 
-                vec2 offR = (drift + rDir * 0.0038 + mouseSplit) * uEffectStrength;
-                vec2 offG = (drift + gDir * 0.0026) * uEffectStrength;
-                vec2 offB = (drift + bDir * 0.0038 - mouseSplit) * uEffectStrength;
+                float refScale = 800.0 / uResolution.y;
+                vec2 offR = (drift + rDir * 0.0038 + mouseSplit) * uEffectStrength * refScale;
+                vec2 offG = (drift + gDir * 0.0026) * uEffectStrength * refScale;
+                vec2 offB = (drift + bDir * 0.0038 - mouseSplit) * uEffectStrength * refScale;
 
                 vec2 uvR = clamp(uv + vec2(offR.x / uAspect, offR.y), 0.0, 1.0);
                 vec2 uvG = clamp(uv + vec2(offG.x / uAspect, offG.y), 0.0, 1.0);
@@ -168,6 +169,7 @@ export class PrismaticShift extends HTMLElement {
         const mouseLocation = gl.getUniformLocation(program, 'uMouse');
         const mouseActiveLocation = gl.getUniformLocation(program, 'uMouseActive');
         const effectStrengthLocation = gl.getUniformLocation(program, 'uEffectStrength');
+        const resolutionLocation = gl.getUniformLocation(program, 'uResolution');
 
         // 4. Texture
         gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
@@ -200,7 +202,8 @@ export class PrismaticShift extends HTMLElement {
             gl.uniform1f(aspectLocation, canvas.width / canvas.height);
             gl.uniform2f(mouseLocation, mouseX, mouseY);
             gl.uniform1f(mouseActiveLocation, mouseActive);
-            gl.uniform1f(effectStrengthLocation, sliders.effectStrength.value);
+            gl.uniform1f(effectStrengthLocation, effectStrength);
+            gl.uniform2f(resolutionLocation, canvas.width, canvas.height);
             gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
 
             canvas.requestPaint();

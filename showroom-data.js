@@ -23,7 +23,11 @@ const showroomItems = [
         id: 'wobbly-cursor',
         name: 'Wobbly Cursor',
         author: 'Amit Sheen',
-        description: 'A playful effect that makes the cursor wobble and distort as it moves across the screen.',
+    },
+    {
+        id: 'fire-canvas',
+        name: 'Fire Canvas',
+        author: 'Amit Sheen',
     },
     {
         id: 'basic-gradient',

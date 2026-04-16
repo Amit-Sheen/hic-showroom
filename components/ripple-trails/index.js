@@ -41,20 +41,19 @@ export class RippleTrails extends HTMLElement {
         const canvas = this._canvas;
         const gl = canvas.getContext('webgl2');
 
-        const RIPPLE_CONFIG = {
-            lifetimeSec: 2.6,
-            waveFrequencyPx: 0.5,
-            waveSpeed: 16.0,
-            spatialDecayPx: 0.03,
-            timeDecay: 1.7,
-            displacementPx: 9.6,
-            clampPx: 18.0,
-            minAmplitude: 0.35,
-            maxAmplitude: 1.8,
-            spawnSpeedThreshold: 0.8,
-            spawnSpeedGain: 0.055,
-            firstRippleAmplitude: 2.5,
-        };
+        const strength = parseFloat(canvas.getAttribute('data-strength')) || 1;
+        const size = parseFloat(canvas.getAttribute('data-size')) || 1;
+        const speed = parseFloat(canvas.getAttribute('data-speed')) || 1;
+
+        const lifetimeSec = 2.6 / speed;
+        const waveFrequencyPx = 0.5 / size;
+        const waveSpeed = 16.0 * speed;
+        const spatialDecayPx = 0.03 / size;
+        const timeDecay = 1.7 * speed;
+        const displacementPx = 9.6 * strength;
+        const clampPx = 18.0 * strength;
+        const maxAmplitude = 1.8 * strength;
+        const firstRippleAmplitude = 2.5 * strength;
 
         // 1. Shaders
         const vsSource = `
@@ -166,7 +165,7 @@ export class RippleTrails extends HTMLElement {
             ripplePos[i * 2] = x;
             ripplePos[i * 2 + 1] = y;
             rippleTime[i] = nowSeconds;
-            rippleAmp[i] = Math.max(RIPPLE_CONFIG.minAmplitude, Math.min(RIPPLE_CONFIG.maxAmplitude, amplitude));
+            rippleAmp[i] = Math.max(0.35, Math.min(maxAmplitude, amplitude));
             rippleHead = (rippleHead + 1) % MAX_RIPPLES;
         }
 
@@ -182,14 +181,14 @@ export class RippleTrails extends HTMLElement {
             if (hasPointer) {
                 const dx = event.clientX - lastPointerX;
                 const dy = event.clientY - lastPointerY;
-                const speed = Math.sqrt(dx * dx + dy * dy);
+                const pointerSpeed = Math.sqrt(dx * dx + dy * dy);
 
-                if (speed > RIPPLE_CONFIG.spawnSpeedThreshold) {
-                    const amplitude = Math.min(RIPPLE_CONFIG.maxAmplitude, speed * RIPPLE_CONFIG.spawnSpeedGain);
+                if (pointerSpeed > 0.8) {
+                    const amplitude = Math.min(maxAmplitude, pointerSpeed * 0.055);
                     spawnRipple(uvX, uvY, amplitude, nowSeconds);
                 }
             } else {
-                spawnRipple(uvX, uvY, RIPPLE_CONFIG.firstRippleAmplitude, nowSeconds);
+                spawnRipple(uvX, uvY, firstRippleAmplitude, nowSeconds);
             }
 
             lastPointerX = event.clientX;
@@ -210,13 +209,13 @@ export class RippleTrails extends HTMLElement {
             gl.texElementImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, contentWrapper);
             gl.uniform1f(timeLocation, elapsed);
             gl.uniform2f(resolutionLocation, canvas.width, canvas.height);
-            gl.uniform1f(lifetimeLocation, RIPPLE_CONFIG.lifetimeSec);
-            gl.uniform1f(waveFrequencyLocation, RIPPLE_CONFIG.waveFrequencyPx);
-            gl.uniform1f(waveSpeedLocation, RIPPLE_CONFIG.waveSpeed);
-            gl.uniform1f(spatialDecayLocation, RIPPLE_CONFIG.spatialDecayPx);
-            gl.uniform1f(timeDecayLocation, RIPPLE_CONFIG.timeDecay);
-            gl.uniform1f(displacementLocation, RIPPLE_CONFIG.displacementPx);
-            gl.uniform1f(clampPxLocation, RIPPLE_CONFIG.clampPx);
+            gl.uniform1f(lifetimeLocation, lifetimeSec);
+            gl.uniform1f(waveFrequencyLocation, waveFrequencyPx);
+            gl.uniform1f(waveSpeedLocation, waveSpeed);
+            gl.uniform1f(spatialDecayLocation, spatialDecayPx);
+            gl.uniform1f(timeDecayLocation, timeDecay);
+            gl.uniform1f(displacementLocation, displacementPx);
+            gl.uniform1f(clampPxLocation, clampPx);
             gl.uniform2fv(ripplePosLocation, ripplePos);
             gl.uniform1fv(rippleTimeLocation, rippleTime);
             gl.uniform1fv(rippleAmpLocation, rippleAmp);

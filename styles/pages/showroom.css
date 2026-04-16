@@ -39,6 +39,31 @@
   }
 }
 
+.showroom-card_open {
+  position: absolute;
+  top: 0; right: 0;
+  width: 2.5em; height: 2.5em;
+  background-color: var(--clr-surface-alt);
+  border-radius: 0 0 0 1em;
+  color: var(--clr-text);
+  /* opacity: 0.75; */
+
+  &::after {
+    content: '⤢';
+    position: absolute;
+    left: 53%; top: 51%;
+    translate: -50% -50%;
+    /* background-color: #fff; */
+    font-size: 1.2em;
+    transition: all var(--transition-duration);
+  }
+
+  &:hover {
+    opacity: 1;
+    background-color: var(--clr-accent);
+  }
+}
+
 .showroom-card_bar {
   display: flex;
   align-items: center;
@@ -46,8 +71,13 @@
   padding: 1em;
   border-top: 1px solid var(--clr-border);
 
-  &:has(.showroom-card_info-toggle:checked) + .showroom-card_info {
-    display: flex;
+  &:has(.showroom-card_info-toggle:checked) {
+    & ~ .showroom-card_info {
+      display: flex;
+    }
+    & ~ .showroom-card_description {
+      display: block;
+    }
   }
 }
 
@@ -62,6 +92,7 @@
 
 .showroom-card_info-toggle {
   appearance: none;
+  position: relative;
   display: grid;
   place-items: center;
   font: inherit;
@@ -73,16 +104,32 @@
   transition: all var(--transition-duration);
   
   &::after {
-    content: '🠈';
+    content: '+';
+    position: absolute;
+    left: 50%; top: 50%;
+    translate: -50% -50%;
+    font-size: 2.5em;
+    transition: all var(--transition-duration);
   }
   
   &:hover {
     background-color: var(--clr-accent);
   }
   
-  &:checked {
-    rotate: -90deg;
-    border-radius: 0.5em 0.5em 0 0;
+  &:checked::after {
+    rotate: 45deg;
+  }
+}
+
+.showroom-card_description,
+.showroom-card_info {
+  display: none;
+  padding: 0 1em 1em;
+  transition: all var(--transition-duration);
+
+  @starting-style {
+    opacity: 0;
+    translate: 0 1em;
   }
 }
 
@@ -92,12 +139,6 @@
   gap: 1em;
   padding: 1em;
   border-top: 1px solid var(--clr-border);
-  transition: all var(--transition-duration);
-
-  @starting-style {
-    opacity: 0;
-    translate: 0 1em;
-  }
 
   .showroom-card_usage {
     display: flex;
@@ -109,8 +150,31 @@
     align-self: flex-end;
   }
 
+  .copy-btn {
+    position: absolute;
+    top: 0; right: 0;
+    padding: 0.25em 0.5em;
+    background-color: var(--clr-surface-alt);
+    color: var(--clr-text);
+  }
+
+  pre {
+    position: relative;
+  }
+
+
   pre code.hljs {
+    /* position: relative; */
+    /* width: 100%; */
     /* padding-top: 2em; */
+  }
+}
+
+.showroom-card_markup {
+
+  /* Revert all styles in the markdown except for pre and code, which we want to keep for the code snippets */
+  *:not(pre, pre *) {
+    all: revert;
   }
 }
 
