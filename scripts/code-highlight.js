@@ -17,7 +17,7 @@
                         setTimeout(() => (copyBtn.textContent = '📋'), 2000);
                     });
                 });
-                block.appendChild(copyBtn);
+                block.parentElement.appendChild(copyBtn);
             });
         }
     };

@@ -4,16 +4,25 @@ export class HtmlInCanvasBoilerplate extends HTMLElement {
 
         // Runtime refs created during mount.
         this._canvas = null;
-        this._content = null;
         this._ctx = null;
         this._observer = null;
-        this._onPaint = null;
+        this._contentWrapper = null;
         this._isMounted = false;
     }
 
     connectedCallback() {
         // Prevent duplicate setup.
         if (this._isMounted) {
+            return;
+        }
+
+        // Create canvas and 2D context.
+        this._canvas = document.createElement('canvas');
+        this._ctx = this._canvas.getContext('2d');
+
+        // Verify HTML-in-Canvas API support.
+        if (!this._ctx || !this._ctx.drawElementImage) {
+            console.warn('html-in-canvas-boilerplate: HTML-in-Canvas API not supported in this browser.');
             return;
         }
 
@@ -30,11 +39,13 @@ export class HtmlInCanvasBoilerplate extends HTMLElement {
     }
 
     _replaceHostWithCanvas() {
-        // Create canvas and copy host attributes.
-        this._canvas = document.createElement('canvas');
+
+        // Copy host attributes.
         for (const attr of Array.from(this.attributes)) {
             this._canvas.setAttribute(attr.name, attr.value);
         }
+
+        // Mark canvas as a layout subtree root (mandatory for HTML-in-Canvas).
         this._canvas.setAttribute('layoutsubtree', '');
 
         // Create content wrapper expected by the pipeline.
@@ -58,9 +69,6 @@ export class HtmlInCanvasBoilerplate extends HTMLElement {
 
     _mountPipeline() {
 
-        // basic demo using the canvas 2D context
-        this._ctx = this._canvas.getContext('2d');
-
         // Paint handler: reset and draw HTML content into the canvas.
         this._canvas.addEventListener('paint', () => {
             this._ctx.reset();
@@ -72,8 +80,8 @@ export class HtmlInCanvasBoilerplate extends HTMLElement {
 
         // Keep canvas backing size in sync with layout size.
         this._observer = new ResizeObserver(([entry]) => {
-            this._canvas.width = entry.contentRect.width;
-            this._canvas.height = entry.contentRect.height;
+            this._canvas.width = entry.devicePixelContentBoxSize[0].inlineSize;
+            this._canvas.height = entry.devicePixelContentBoxSize[0].blockSize;
         });
         this._observer.observe(this._canvas, { box: 'device-pixel-content-box' });
     }

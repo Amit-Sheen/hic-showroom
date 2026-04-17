@@ -5,10 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Contribute — HiC Showroom</title>
   <meta name="description" content="Learn how to submit your own HTML-in-Canvas effects to the HiC Showroom gallery.">
+  <link rel="icon" href="favicon.ico">
   <link rel="stylesheet" href="styles/main.css">
   <link rel="stylesheet" href="styles/pages/howtouse.css">
 
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css" integrity="sha384-oaMLBGEzBOJx3UHwac0cVndtX5fxGQIfnAeFZ35RTgqPcYlbprH9o9PUV/F8Le07" crossorigin="anonymous">
 </head>
 <body>
   <a href="#main" class="skip-link">Skip to content</a>
@@ -19,7 +20,7 @@
       <button class="nav-toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="Toggle navigation">
         ☰
       </button>
-      <ul class="nav-list">
+      <ul class="nav-list" id="nav-menu">
         <li><a href="index.html" data-nav="home">Home</a></li>
         <li><a href="showroom.html" data-nav="showroom">Showroom</a></li>
         <li><a href="howtouse.html" data-nav="howtouse">How to Use</a></li>
@@ -91,18 +92,24 @@
     <section class="usage-steps">
       <p>Optional properties you can add to the showroom data entry:</p>
       <pre><code>{
-  description: '...', // a brief summary of your component to show in the gallery
+  // a brief summary of your component to show in the gallery
+  description: '...',
+  // an array of customization options
   customization: [
     {
-      attribute: 'data-speed', // the name of the attribute users can add to customize the effect
-      description: '...', // a brief description of what the attribute controls and how to use it
-      default: '10', // the default value for the attribute if users don't provide one
+      // the name of the attribute users can add to customize the effect
+      attribute: 'data-speed',
+      // a brief description of what the attribute controls and how to use it
+      description: '...',
+      // the default value for the attribute if users don't provide one
+      default: '10',
     },
     {
-      ... more customization attributes ...
+      // more customization attributes
     }
   ],
-  markdown: 'file.md', // the markdown file in your component folder to render in the showroom
+  // the markdown file in your component folder to render in the showroom
+  markdown: 'file.md',
 }</code></pre>
     </section>
 
@@ -148,6 +155,10 @@
           <strong>Keep it self-contained.</strong>
           Your component should work with a single import — no external setup, no global state, no required build step. The simpler it is to use, the better.
         </li>
+        <li>
+          <strong>Check for API support before mounting.</strong>
+          The HTML-in-Canvas API is experimental and not available in all browsers. Before replacing the host element, verify that the required APIs exist (e.g. <code>gl.texElementImage2D</code> for WebGL or <code>ctx.drawElementImage</code> for 2D). If the check fails, log a warning and return early so the original content stays intact.
+        </li>
       </ul>
     </section>  
 
@@ -163,21 +174,21 @@
 
   <footer class="site-footer">
     <p>The HiC Showroom.</p>
-    <p>Built with ❤ for the HTML-in-Canvas API by <a class="link" target="_blank" href="https://amitsh.com">Amit Sheen</a></p>
-    <p>For any questions, issues, or suggestions, please contact me by email: <a class="link" target="_blank" href="mailto:mail@amitsh.com">Mail@AmitSh.com</a></p>
+    <p>Built with ❤ for the HTML-in-Canvas API by <a class="link" target="_blank" rel="noopener" href="https://amitsh.com">Amit Sheen</a></p>
     <p>
       If you are enjoying the project and would like to support it, consider showing some love by starring the
-      <a class="link" target="_blank" href="https://github.com/Amit-Sheen/hic-showroom">GitHub repo</a>
+      <a class="link" target="_blank" rel="noopener" href="https://github.com/Amit-Sheen/hic-showroom">GitHub repo</a>
       or
-      <a class="link" target="_blank" href="https://ko-fi.com/amit_sheen">buying me a coffee</a>
+      <a class="link" target="_blank" rel="noopener" href="https://ko-fi.com/amit_sheen">buying me a coffee</a>
       . Your support is greatly appreciated
     </p>
+    <p>For any questions, bugs, or suggestions, please <a class="link" target="_blank" rel="noopener" href="https://github.com/Amit-Sheen/hic-showroom/issues">open an issue</a> on GitHub.</p>
   </footer>
 
   <script src="scripts/hic-check.js"></script>
   <script src="scripts/nav.js"></script>
 
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js" integrity="sha384-F/bZzf7p3Joyp5psL90p/p89AZJsndkSoGwRpXcZhleCWhd8SnRuoYo4d0yirjJp" crossorigin="anonymous"></script>
   <script src="./scripts/code-highlight.js"></script>
 
 </body>

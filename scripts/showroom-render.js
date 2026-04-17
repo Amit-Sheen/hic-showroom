@@ -22,7 +22,7 @@ const highlightCodeBlocks = (container) => {
                 setTimeout(() => (copyBtn.textContent = '📋'), 2000);
             });
         });
-        block.appendChild(copyBtn);
+        block.parentElement.appendChild(copyBtn);
     });
 };
 
@@ -48,7 +48,7 @@ const createCard = (item) => {
                 loading="lazy"
                 title="Live preview of ${escapeHtml(item.name)}"
             ></iframe>
-            <a href="${COMPONENTS_BASE}/${item.id}/demo.html" target="_blank" class="showroom-card_open"></a>
+            <a href="${COMPONENTS_BASE}/${item.id}/demo.html" target="_blank" rel="noopener" class="showroom-card_open"></a>
         </div>
         <div class="showroom-card_bar">
             <div>
@@ -61,7 +61,7 @@ const createCard = (item) => {
         <div class="showroom-card_info">
             <div class="showroom-card_usage">
                 <h3>Import</h3>
-                <pre><code>import '${IMPORT_BASE}/${item.id}/index.js';</code></pre>
+                <pre><code>import '${IMPORT_BASE}/${item.id}';</code></pre>
             </div>
             <div class="showroom-card_usage">
                 <h3>Usage</h3>
@@ -83,7 +83,7 @@ const createCard = (item) => {
     &lt;!-- Your content here --&gt;
 &lt;/${escapeHtml(item.id)}&gt;</code></pre>
             </div>` : ''}
-            <a class="link" href="./howtouse.html#${escapeHtml(item.id)}" class="showroom-card_learn-more">Learn how to use this component</a>
+            <a class="link" href="./howtouse.html#${escapeHtml(item.id)}">Learn how to use this component</a>
 
         </div>
     `;
@@ -99,6 +99,7 @@ const createCard = (item) => {
             notesSection.className = 'showroom-card_markup';
 
             if (typeof marked !== 'undefined') {
+                marked.use({ renderer: { html: () => '' } });
                 notesSection.innerHTML = marked.parse(md);
                 highlightCodeBlocks(notesSection);
             } else {

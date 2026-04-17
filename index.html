@@ -6,6 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>HiC Showroom — HTML-in-Canvas Web Components</title>
     <meta name="description" content="Explore stunning web components built with the HTML-in-Canvas API. Interactive effects, zero friction, ready to embed.">
+    <link rel="icon" href="favicon.ico">
     <link rel="stylesheet" href="styles/main.css">
     <link rel="stylesheet" href="styles/pages/home.css">
 
@@ -21,7 +22,7 @@
             <button class="nav-toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="Toggle navigation">
                 ☰
             </button>
-            <ul class="nav-list">
+            <ul class="nav-list" id="nav-menu">
                 <li><a href="index.html" data-nav="home">Home</a></li>
                 <li><a href="showroom.html" data-nav="showroom">Showroom</a></li>
                 <li><a href="howtouse.html" data-nav="howtouse">How to Use</a></li>
@@ -50,15 +51,15 @@
 
     <footer class="site-footer">
         <p>The HiC Showroom.</p>
-        <p>Built with ❤ for the HTML-in-Canvas API by <a class="link" target="_blank" href="https://amitsh.com">Amit Sheen</a></p>
-        <p>For any questions, issues, or suggestions, please contact me by email: <a class="link" target="_blank" href="mailto:mail@amitsh.com">Mail@AmitSh.com</a></p>
+        <p>Built with ❤ for the HTML-in-Canvas API by <a class="link" target="_blank" rel="noopener" href="https://amitsh.com">Amit Sheen</a></p>
         <p>
             If you are enjoying the project and would like to support it, consider showing some love by starring the
-            <a class="link" target="_blank" href="https://github.com/Amit-Sheen/hic-showroom">GitHub repo</a>
+            <a class="link" target="_blank" rel="noopener" href="https://github.com/Amit-Sheen/hic-showroom">GitHub repo</a>
             or
-            <a class="link" target="_blank" href="https://ko-fi.com/amit_sheen">buying me a coffee</a>
+            <a class="link" target="_blank" rel="noopener" href="https://ko-fi.com/amit_sheen">buying me a coffee</a>
             . Your support is greatly appreciated
         </p>
+        <p>For any questions, bugs, or suggestions, please <a class="link" target="_blank" rel="noopener" href="https://github.com/Amit-Sheen/hic-showroom/issues">open an issue</a> on GitHub.</p>
     </footer>
 
     <script src="scripts/hic-check.js"></script>

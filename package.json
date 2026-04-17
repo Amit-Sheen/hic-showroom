@@ -4,11 +4,14 @@
     "description": "A collection of HiC web components — visual effects you can drop into any page.",
     "type": "module",
     "exports": {
+        ".": "./index.js",
         "./*": "./components/*/index.js"
     },
     "files": [
+        "index.js",
         "components/*/index.js"
     ],
+    "sideEffects": true,
     "keywords": [
         "web-components",
         "custom-elements",

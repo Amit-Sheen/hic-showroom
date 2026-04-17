@@ -4,16 +4,23 @@ export class FireCanvas extends HTMLElement {
 
         // Runtime refs created during mount.
         this._canvas = null;
-        this._content = null;
         this._ctx = null;
+        this._contentWrapper = null;
         this._observer = null;
-        this._onPaint = null;
         this._isMounted = false;
     }
 
     connectedCallback() {
         // Prevent duplicate setup.
         if (this._isMounted) {
+            return;
+        }
+
+        // Create canvas early and check for API support.
+        this._canvas = document.createElement('canvas');
+        this._ctx = this._canvas.getContext('2d', { willReadFrequently: true });
+        if (!this._ctx || !this._ctx.drawElementImage) {
+            console.warn('fire-canvas: HTML-in-Canvas API not supported in this browser.');
             return;
         }
 
@@ -30,8 +37,7 @@ export class FireCanvas extends HTMLElement {
     }
 
     _replaceHostWithCanvas() {
-        // Create canvas and copy host attributes.
-        this._canvas = document.createElement('canvas');
+        // Copy host attributes to canvas.
         for (const attr of Array.from(this.attributes)) {
             this._canvas.setAttribute(attr.name, attr.value);
         }
@@ -62,15 +68,11 @@ export class FireCanvas extends HTMLElement {
         this._speed = parseFloat(this._canvas.getAttribute('data-speed')) || 10;
         this._strength = parseFloat(this._canvas.getAttribute('data-strength')) || 10;
 
-        this._ctx = this._canvas.getContext('2d', { willReadFrequently: true });
-
         this._firstPaint = false;
         this._buffersSet = false;
 
         // Paint handler: reset and draw HTML content into the canvas.
         this._canvas.addEventListener('paint', () => {
-            // console.log("PAINT", this._firstPaint);
-            
             this._ctx.reset();
             this._ctx.drawElementImage(this._contentWrapper, 0, 0);
 
@@ -95,8 +97,8 @@ export class FireCanvas extends HTMLElement {
         this._canvas.requestPaint();
 
         this._observer = new ResizeObserver(([entry]) => {
-            this._canvas.width = entry.contentRect.width;
-            this._canvas.height = entry.contentRect.height;
+            this._canvas.width = entry.devicePixelContentBoxSize[0].inlineSize;
+            this._canvas.height = entry.devicePixelContentBoxSize[0].blockSize;
 
             this._resetBuffers();
         });
@@ -124,7 +126,7 @@ export class FireCanvas extends HTMLElement {
         for (let x = 0; x < this._canvas.width; x += coolingPixelSize) {
             for (let y = 0; y < this._canvas.height; y += coolingPixelSize) {
 
-                const coolingValue = Math.floor((Math.random() * 180) / this._strength);
+                const coolingValue = Math.floor((Math.random() * 110) / this._strength);
 
                 for (let i = 0; i < coolingPixelSize; i++) {
                     for (let j = 0; j < coolingPixelSize; j++) {
@@ -145,10 +147,8 @@ export class FireCanvas extends HTMLElement {
             for (let x = 1; x < this._canvas.width - 1; x++) {
                 for (let y = 1; y < this._canvas.height - 1; y++) {
 
-                    if (y === this._canvas.height - 2) {
-                        // this._buffer2[x][y - 1] = 255;
-                    } else if (this._inputBuffer[x][y] && this._inputBuffer[x][y] > 0) {
-                        this._buffer2[x][y - 1] = 255;
+                    if (this._inputBuffer[x][y] && this._inputBuffer[x][y] > 0) {
+                        this._buffer2[x][y - 1] = this._inputBuffer[x][y];
                     } else if (this._buffer1[x]) {
                         const n1 = this._buffer1[x + 1][y] || 0;
                         const n2 = this._buffer1[x - 1][y] || 0;
@@ -174,7 +174,9 @@ export class FireCanvas extends HTMLElement {
             this._ctx.drawElementImage(this._contentWrapper, 0, 0);
         }
 
-        requestAnimationFrame(() => this._render());
+        if (this._canvas.isConnected) {
+            requestAnimationFrame(() => this._render());
+        }
     }
 }
 

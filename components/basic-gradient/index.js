@@ -10,6 +10,13 @@ export class BasicGradient extends HTMLElement {
     connectedCallback() {
         if (this._isMounted) return;
 
+        this._canvas = document.createElement('canvas');
+        const gl = this._canvas.getContext('webgl2');
+        if (!gl || !gl.texElementImage2D) {
+            console.warn('basic-gradient: HTML-in-Canvas API not supported in this browser.');
+            return;
+        }
+
         this._replaceHostWithCanvas();
         this._mountPipeline();
         this._isMounted = true;
@@ -18,14 +25,12 @@ export class BasicGradient extends HTMLElement {
     disconnectedCallback() {}
 
     _replaceHostWithCanvas() {
-        this._canvas = document.createElement('canvas');
         for (const attr of Array.from(this.attributes)) {
             this._canvas.setAttribute(attr.name, attr.value);
         }
         this._canvas.setAttribute('layoutsubtree', '');
 
         this._contentWrapper = document.createElement('div');
-        this._contentWrapper.className = 'content';
         this._contentWrapper.style.width = '100%';
         this._contentWrapper.style.height = '100%';
 

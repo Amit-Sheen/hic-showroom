@@ -25,7 +25,7 @@ const showroomItems = [
             },
             {
                 attribute: 'data-speed',
-                description: 'How fast the Wave propagate and fade.',
+                description: 'How fast the waves propagate and fade.',
                 default: '1'
             },
         ],
@@ -34,7 +34,7 @@ const showroomItems = [
         id: 'prismatic-shift',
         name: 'Prismatic Shift',
         author: 'Amit Sheen',
-        description: 'An hypnotic prismatic effect that shifts colors dynamically, creating a vibrant visual experience.',
+        description: 'Hypnotic prismatic effect that shifts colors dynamically, creating a vibrant visual experience.',
         customization: [
             {
                 attribute: 'data-strength',
@@ -72,12 +72,12 @@ const showroomItems = [
         customization: [
             {
                 attribute: 'data-speed',
-                description: 'controls how quickly the fire animates. Higher values will make the fire move faster',
+                description: 'Controls how quickly the fire animates. Higher values will make the fire move faster.',
                 default: '10',
             },
             {
                 attribute: 'data-strength',
-                description: 'controls the intensity of the fire effect. Higher values will create a more intense and vibrant fire',
+                description: 'Controls the intensity of the fire effect. Higher values will create a more intense and vibrant fire.',
                 default: '10',
             },
         ],

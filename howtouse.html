@@ -6,10 +6,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>How to Use — HiC Showroom</title>
   <meta name="description" content="Learn how to add HiC web components to your site.">
+  <link rel="icon" href="favicon.ico">
   <link rel="stylesheet" href="styles/main.css">
   <link rel="stylesheet" href="styles/pages/howtouse.css">
 
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css" integrity="sha384-oaMLBGEzBOJx3UHwac0cVndtX5fxGQIfnAeFZ35RTgqPcYlbprH9o9PUV/F8Le07" crossorigin="anonymous">
 </head>
 
 <body>
@@ -21,7 +22,7 @@
       <button class="nav-toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="Toggle navigation">
         ☰
       </button>
-      <ul class="nav-list">
+      <ul class="nav-list" id="nav-menu">
         <li><a href="index.html" data-nav="home">Home</a></li>
         <li><a href="showroom.html" data-nav="showroom">Showroom</a></li>
         <li><a href="howtouse.html" data-nav="howtouse">How to Use</a></li>
@@ -157,7 +158,7 @@
       </p>
     </section>
 
-    <section class="usage-stepss">
+    <section>
       <a href="showroom.html" class="button full">Explore the Showroom ⇾</a>
     </section>
 
@@ -165,66 +166,25 @@
 
   <footer class="site-footer">
     <p>The HiC Showroom.</p>
-    <p>Built with ❤ for the HTML-in-Canvas API by <a class="link" target="_blank" href="https://amitsh.com">Amit Sheen</a></p>
-    <p>For any questions, issues, or suggestions, please contact me by email: <a class="link" target="_blank" href="mailto:mail@amitsh.com">Mail@AmitSh.com</a></p>
+    <p>Built with ❤ for the HTML-in-Canvas API by <a class="link" target="_blank" rel="noopener" href="https://amitsh.com">Amit Sheen</a></p>
     <p>
         If you are enjoying the project and would like to support it, consider showing some love by starring the
-        <a class="link" target="_blank" href="https://github.com/Amit-Sheen/hic-showroom">GitHub repo</a>
+        <a class="link" target="_blank" rel="noopener" href="https://github.com/Amit-Sheen/hic-showroom">GitHub repo</a>
         or
-        <a class="link" target="_blank" href="https://ko-fi.com/amit_sheen">buying me a coffee</a>
+        <a class="link" target="_blank" rel="noopener" href="https://ko-fi.com/amit_sheen">buying me a coffee</a>
         . Your support is greatly appreciated
     </p>
+    <p>For any questions, bugs, or suggestions, please <a class="link" target="_blank" rel="noopener" href="https://github.com/Amit-Sheen/hic-showroom/issues">open an issue</a> on GitHub.</p>
   </footer>
 
   <script src="scripts/hic-check.js"></script>
   <script src="scripts/nav.js"></script>
 
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js" integrity="sha384-F/bZzf7p3Joyp5psL90p/p89AZJsndkSoGwRpXcZhleCWhd8SnRuoYo4d0yirjJp" crossorigin="anonymous"></script>
   <script src="./scripts/code-highlight.js"></script>
 
   <script src="./showroom-data.js"></script>
-  <script>
-    const hash = location.hash.slice(1);
-    if (hash) {
-
-      //check if the hash matches a component id
-      const component = showroomItems.find((c) => c.id === hash);
-
-      console.log('ssss', component);
-      if (component) {
-        document.querySelectorAll('code').forEach((block) => {
-          block.textContent = block.textContent.replaceAll('component-name', hash);
-        });
-
-        const h1 = document.querySelector('.page-header h1');
-        if (h1) {
-          h1.textContent = h1.textContent + " " + component.name;
-        }
-
-        if (component.customization && component.customization.length > 1) {
-
-          document.querySelector('.customization-content').innerHTML = `
-            <p>You can customize this component using the following options:</p>
-            <ul>
-              ${component.customization.map((c) => `<li>
-                <strong>${c.attribute}</strong>: ${c.description} (Default: ${c.default})
-              </li>`).join('')}
-            </ul>
-            <p>Example usage:</p>
-            <pre><code>&lt;${component.id} ${component.customization.map((c) => `${c.attribute}="${c.default}"`).join(' ')}&gt;
-  &lt;!-- Your content here --&gt;
-&lt;/${component.id}&gt;</code></pre>
-
-
-          `;
-        } else {
-          document.querySelector('.customization-content').innerHTML = `<p>No customization options available for this component.</p>`;
-        }
-
-      }
-
-    }
-  </script>
+  <script src="./scripts/howtouse.js"></script>
 </body>
 
 </html>
