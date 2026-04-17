@@ -5,8 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>HiC Showroom — HTML-in-Canvas Web Components</title>
-    <meta name="description"
-        content="Explore stunning web components built with the HTML-in-Canvas API. Interactive effects, zero friction, ready to embed.">
+    <meta name="description" content="Explore stunning web components built with the HTML-in-Canvas API. Interactive effects, zero friction, ready to embed.">
     <link rel="stylesheet" href="styles/main.css">
     <link rel="stylesheet" href="styles/pages/home.css">
 
@@ -25,7 +24,7 @@
             <ul class="nav-list">
                 <li><a href="index.html" data-nav="home">Home</a></li>
                 <li><a href="showroom.html" data-nav="showroom">Showroom</a></li>
-                <li><a href="howto.html" data-nav="howto">How to Use</a></li>
+                <li><a href="howtouse.html" data-nav="howtouse">How to Use</a></li>
                 <li><a href="contribute.html" data-nav="contribute">Contribute</a></li>
             </ul>
         </nav>
@@ -33,7 +32,7 @@
 
     <wobbly-cursor id="main" data-tint="0.75, 0.25, 1" data-size="420" data-strength="100">
         <div class="hero">
-            <section>
+            <div class="hero-content">
                 <h1 class="hero-title">The Web Is Fun Again!</h1>
                 <p class="hero-subtitle">
                     The <strong>HiC Showroom</strong> is a collection of interactive web components built with the revolutionary <strong><a href="https://github.com/WICG/html-in-canvas" class="link" target="_blank" rel="noopener noreferrer">HTML-in-Canvas API</a></strong>.
@@ -42,15 +41,24 @@
                 <p>
                     Each effect is a self-contained custom web component that can be imported and dropped into any page with a single line of code.
                 </p>
-                <a href="showroom.html" class="button">
+                <a href="showroom.html" class="button full">
                     Explore the Showroom ⇾
                 </a>
-            </section>
+            </div>
         </div>
     </wobbly-cursor>
 
     <footer class="site-footer">
-        <p>The HiC Showroom. Built with ❤ for the HTML-in-Canvas API.</p>
+        <p>The HiC Showroom.</p>
+        <p>Built with ❤ for the HTML-in-Canvas API by <a class="link" target="_blank" href="https://amitsh.com">Amit Sheen</a></p>
+        <p>For any questions, issues, or suggestions, please contact me by email: <a class="link" target="_blank" href="mailto:mail@amitsh.com">Mail@AmitSh.com</a></p>
+        <p>
+            If you are enjoying the project and would like to support it, consider showing some love by starring the
+            <a class="link" target="_blank" href="https://github.com/Amit-Sheen/hic-showroom">GitHub repo</a>
+            or
+            <a class="link" target="_blank" href="https://ko-fi.com/amit_sheen">buying me a coffee</a>
+            . Your support is greatly appreciated
+        </p>
     </footer>
 
     <script src="scripts/hic-check.js"></script>

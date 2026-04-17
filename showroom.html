@@ -5,14 +5,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>HiC Showroom</title>
-    <meta name="description"
-        content="Browse interactive web components powered by the HTML-in-Canvas API. Each effect is ready to preview and embed.">
+    <meta name="description" content="Browse interactive web components powered by the HTML-in-Canvas API. Each effect is ready to preview and embed.">
     <link rel="stylesheet" href="styles/main.css">
     <link rel="stylesheet" href="styles/pages/showroom.css">
     
-    <!-- Highlight.js (CDN) — controlled dependency for code snippets -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css">
-
 </head>
 
 <body>
@@ -27,7 +24,7 @@
             <ul class="nav-list">
                 <li><a href="index.html" data-nav="home">Home</a></li>
                 <li><a href="showroom.html" data-nav="showroom">Showroom</a></li>
-                <li><a href="howto.html" data-nav="howto">How to Use</a></li>
+                <li><a href="howtouse.html" data-nav="howtouse">How to Use</a></li>
                 <li><a href="contribute.html" data-nav="contribute">Contribute</a></li>
             </ul>
         </nav>
@@ -42,19 +39,37 @@
         <section class="showroom-grid">
             <!-- Cards rendered by showroom-render.js -->
         </section>
+
+        <div class="contribute-cta">
+            <h2>Add Your Component</h2>
+            <p>
+                Have a cool effect built with the HTML-in-Canvas API?<br>
+                <a class="link" href="contribute.html">Learn how to submit it to the showroom.</a>
+            </p>
+        </div>
     </main>
 
     <footer class="site-footer">
-        <p>&copy; 2026 HiC Showroom. Built with the HTML-in-Canvas API.</p>
+        <p>The HiC Showroom.</p>
+        <p>Built with ❤ for the HTML-in-Canvas API by <a class="link" target="_blank" href="https://amitsh.com">Amit Sheen</a></p>
+        <p>For any questions, issues, or suggestions, please contact me by email: <a class="link" target="_blank" href="mailto:mail@amitsh.com">Mail@AmitSh.com</a></p>
+        <p>
+            If you are enjoying the project and would like to support it, consider showing some love by starring the
+            <a class="link" target="_blank" href="https://github.com/Amit-Sheen/hic-showroom">GitHub repo</a>
+            or
+            <a class="link" target="_blank" href="https://ko-fi.com/amit_sheen">buying me a coffee</a>
+            . Your support is greatly appreciated
+        </p>
     </footer>
 
-    <script src="scripts/hic-check.js"></script>
+    <script src="./scripts/hic-check.js"></script>
+    <script src="./scripts/nav.js"></script>
+
     <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js"></script>
-    <script src="scripts/nav.js"></script>
+    
     <script src="./showroom-data.js"></script>
-    <script src="scripts/showroom-render.js"></script>
-    <!-- <script src="scripts/code-highlight.js"></script> -->
+    <script src="./scripts/showroom-render.js"></script>
 </body>
 
 </html>

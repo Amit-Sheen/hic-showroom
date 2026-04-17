@@ -40,6 +40,42 @@ code, pre {
     font-family: var(--ff-mono);
 }
 
+pre:has(.copy-btn) {
+    position: relative;
+    
+    .copy-btn {
+        position: absolute;
+        top: 0; right: 0;
+        padding: 0.25em 0.5em;
+        background-color: var(--clr-surface-alt);
+        color: var(--clr-text);
+    }
+}
+
+ul, li {
+    list-style: none;
+}
+
+ul {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5em;
+    padding-left: 1.5em;
+
+    li {
+        position: relative;
+
+        &::before {
+            content: "•";
+            position: absolute;
+            left: -1.5em;
+            color: var(--clr-accent);
+        }
+    }
+}
+
+
+
 button {
     font: inherit;
     border: none;
@@ -64,6 +100,12 @@ button {
 
     &.icon {
         padding: 1em;
+    }
+
+    &.full {
+        /* width: 100%; */
+        display: block;
+        text-align: center;
     }
 }
 
@@ -132,16 +174,18 @@ button {
     }
 }
 
-.nav-list {
-    list-style: none;
-    display: flex;
+ul.nav-list {
+    flex-direction: row;
     gap: 2em;
+
+    li::before {
+        content: none;
+    }
 
     a {
         color: var(--clr-text-muted);
         font-size: 0.9em;
         padding: 0.5em;
-        /* border-radius: var(--radius-sm); */
         transition: color var(--transition-duration);
         
         &:hover {
@@ -181,25 +225,30 @@ button {
 /* ===== Main ===== */
 
 main {
-    /* flex: 1; */
     display: flex;
     flex-direction: column;
     align-items: center;
     gap: 2em;
     padding: 2em 1em;
-
+    width: min(100%, var(--max-width));
+    margin-inline: auto;
 }
 
 section {
-    width: min(100%, var(--max-width));
+    width: 100%;
     margin-inline: auto;
+
+    &.hr {
+        border: solid var(--clr-border);
+        border-width: 1px 0;
+        padding: 1px;
+    }
 }
 
 .page-header {
     display: flex;
     flex-direction: column;
     align-items: center;
-    /* text-align: center; */
     gap: 1em;
     padding-block: 2em;
 }
@@ -208,10 +257,12 @@ section {
 
 .site-footer {
     display: flex;
+    flex-direction: column;
+    gap: 1em;
     align-items: center;
     justify-content: center;
-    height: 4em;
-    padding-inline: 1em;
+    min-height: 12em;
+    padding: 1em;
     border-top: 1px solid var(--clr-border);
     background: var(--clr-surface-alt);
     backdrop-filter: blur(0.75em);
@@ -219,8 +270,13 @@ section {
     margin-top: auto;
     
     p {
+        max-width: 720px;
         text-align: center;
         color: var(--clr-text-muted);
-        font-size: var(--fs-sm);
+        text-wrap: balance;
+    }
+    
+    p:not(:first-child) {
+        font-size: 0.9em;
     }
 }

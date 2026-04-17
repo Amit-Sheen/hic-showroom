@@ -149,25 +149,6 @@
   .link {
     align-self: flex-end;
   }
-
-  .copy-btn {
-    position: absolute;
-    top: 0; right: 0;
-    padding: 0.25em 0.5em;
-    background-color: var(--clr-surface-alt);
-    color: var(--clr-text);
-  }
-
-  pre {
-    position: relative;
-  }
-
-
-  pre code.hljs {
-    /* position: relative; */
-    /* width: 100%; */
-    /* padding-top: 2em; */
-  }
 }
 
 .showroom-card_markup {
@@ -176,5 +157,13 @@
   *:not(pre, pre *) {
     all: revert;
   }
+}
+
+.contribute-cta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1em;
+  text-align: center;
 }
 

@@ -12,43 +12,53 @@
   <a href="#main" class="skip-link">Skip to content</a>
 
   <header class="site-header">
-    <div class="container">
-      <a href="index.html" class="site-logo">Hi<span>C</span></a>
-    </div>
+    <a href="index.html" class="site-logo">Hi<span>C</span></a>
+    <nav>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="Toggle navigation">
+        ☰
+      </button>
+      <ul class="nav-list">
+        <li><a href="index.html" data-nav="home">Home</a></li>
+        <li><a href="showroom.html" data-nav="showroom">Showroom</a></li>
+        <li><a href="howtouse.html" data-nav="howtouse">How to Use</a></li>
+        <li><a href="contribute.html" data-nav="contribute">Contribute</a></li>
+      </ul>
+    </nav>
   </header>
 
   <main id="main">
-    <div class="container">
-      <div class="unsupported">
-        <div class="unsupported-icon" aria-hidden="true">
-          <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12" cy="12" r="10"/>
-            <line x1="12" y1="8" x2="12" y2="12"/>
-            <line x1="12" y1="16" x2="12.01" y2="16"/>
-          </svg>
-        </div>
-        <h1>Browser Not Supported</h1>
-        <p class="unsupported-lead">
-          HiC Showroom requires the <strong>HTML-in-Canvas API</strong>, which is not available in your current browser.
-        </p>
-        <div class="unsupported-details">
-          <h2>What can you do?</h2>
-          <ul>
-            <li>Update your browser to the latest version</li>
-            <li>Try a Chromium-based browser (Chrome, Edge, Arc, Brave)</li>
-            <li>Check <a href="https://caniuse.com" target="_blank" rel="noopener">caniuse.com</a> for current support status</li>
-          </ul>
-        </div>
-        <p class="unsupported-browser-info" id="browser-info"></p>
+    <section class="unsupported">
+      <div class="unsupported-icon" aria-hidden="true">
+        !
       </div>
-    </div>
+      <h1>Browser Not Supported</h1>
+      <p class="unsupported-big">
+        HiC Showroom requires the <a class="link" href="https://github.com/WICG/html-in-canvas" target="_blank" rel="noopener">HTML-in-Canvas API</a>, which is not available in your current browser.
+      </p>
+      <div class="unsupported-info">
+        <h2>What can you do?</h2>
+        <ul>
+          <li>Use Chrome, and make sure it's up to date (146+)</li>
+          <li>Go to <a class="link" href="chrome://flags/#canvas-draw-element" target="_blank" rel="noopener">chrome://flags/#canvas-draw-element</a> and enable the feature</li>
+          <li>Check <a class="link" href="https://caniuse.com/?search=html-in-canvas" target="_blank" rel="noopener">caniuse.com</a> for current support status</li>
+        </ul>
+      </div>
+      <p class="unsupported-browser-info" id="browser-info"></p>
+    </section>
   </main>
 
   <footer class="site-footer">
-    <div class="container">
-      <p>&copy; 2026 HiC Showroom. Built with the HTML-in-Canvas API.</p>
-    </div>
+    <p>The HiC Showroom.</p>
+    <p>Built with ❤ for the HTML-in-Canvas API by <a class="link" target="_blank" href="https://amitsh.com">Amit Sheen</a></p>
+    <p>For any questions, issues, or suggestions, please contact me by email: <a class="link" target="_blank" href="mailto:mail@amitsh.com">Mail@AmitSh.com</a></p>
+    <p>
+      More info about the project can be found on the
+      <a class="link" target="_blank" href="https://github.com/Amit-Sheen/hic-showroom">GitHub repo</a>
+    </p>
   </footer>
+
+  <script src="scripts/hic-check.js"></script>
+  <script src="scripts/nav.js"></script>
 
   <script src="scripts/unsupported.js"></script>
 </body>

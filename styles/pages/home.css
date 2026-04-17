@@ -1,6 +1,6 @@
 canvas#main {
     width: 100%;
-    height: calc(100dvh - 8em);
+    height: calc(100dvh - 7em);
     background: var(--clr-surface-alt);
 
 }
@@ -11,14 +11,16 @@ canvas#main {
     padding-inline: 1em;
 }
 
-section {
+.hero-content {
+    width: min(100%, var(--max-width));
+    margin-inline: auto;
     padding-block: 3em;
     display: flex;
     flex-direction: column;
-    align-items: center;
     gap: 2em;
 
     h1 {
         font-size: 3em;
+        text-align: center;
     }
 }

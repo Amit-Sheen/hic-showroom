@@ -26,9 +26,9 @@ const highlightCodeBlocks = (container) => {
     });
 };
 
-const fetchNotes = async (id) => {
+const fetchNotes = async (id, file) => {
     try {
-        const res = await fetch(`${COMPONENTS_BASE}/${id}/notes.md`);
+        const res = await fetch(`${COMPONENTS_BASE}/${id}/${file}`);
         if (!res.ok) return null;
         return await res.text();
     } catch {
@@ -68,28 +68,45 @@ const createCard = (item) => {
                 <pre><code>&lt;${escapeHtml(item.id)}&gt;
     &lt;!-- Your content here --&gt;
 &lt;/${escapeHtml(item.id)}&gt;</code></pre>
-                <a class="link" href="./howto.html#${escapeHtml(item.id)}" class="showroom-card_learn-more">Learn how to use this component</a>
             </div>
+            ${item.customization ? `<div class="showroom-card_usage">
+                <h3>Customization</h3>
+                <ul>
+                    ${item.customization.map((c) => `<li>
+                        <strong>${escapeHtml(c.attribute)}</strong>: ${escapeHtml(c.description)} (Default: ${escapeHtml(c.default)})
+                    </li>`).join('')}
+                </ul>
+            </div>
+            <div class="showroom-card_usage">
+                <p>Example usage:</p>
+                <pre><code>&lt;${escapeHtml(item.id)} ${item.customization.map((c) => `${escapeHtml(c.attribute)}="${escapeHtml(c.default)}"`).join(' ')}&gt;
+    &lt;!-- Your content here --&gt;
+&lt;/${escapeHtml(item.id)}&gt;</code></pre>
+            </div>` : ''}
+            <a class="link" href="./howtouse.html#${escapeHtml(item.id)}" class="showroom-card_learn-more">Learn how to use this component</a>
+
         </div>
     `;
 
-    // Fetch and render notes.md
-    fetchNotes(item.id).then((md) => {
-        if (!md) {
-            return;
-        }
+    // Fetch and render markdown if available
+    if (item.markdown) {
+        fetchNotes(item.id, item.markdown).then((md) => {
+            if (!md) {
+                return;
+            }
 
-        const notesSection = document.createElement('div');
-        notesSection.className = 'showroom-card_markup';
+            const notesSection = document.createElement('div');
+            notesSection.className = 'showroom-card_markup';
 
-        if (typeof marked !== 'undefined') {
-            notesSection.innerHTML = marked.parse(md);
-            highlightCodeBlocks(notesSection);
-        } else {
-            notesSection.textContent = md;
-        }
-        card.querySelector('.showroom-card_info').appendChild(notesSection);
-    });
+            if (typeof marked !== 'undefined') {
+                notesSection.innerHTML = marked.parse(md);
+                highlightCodeBlocks(notesSection);
+            } else {
+                notesSection.textContent = md;
+            }
+            card.querySelector('.showroom-card_info').appendChild(notesSection);
+        });
+    }
     
     highlightCodeBlocks(card);
     return card;

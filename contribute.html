@@ -6,6 +6,9 @@
   <title>Contribute — HiC Showroom</title>
   <meta name="description" content="Learn how to submit your own HTML-in-Canvas effects to the HiC Showroom gallery.">
   <link rel="stylesheet" href="styles/main.css">
+  <link rel="stylesheet" href="styles/pages/howtouse.css">
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css">
 </head>
 <body>
   <a href="#main" class="skip-link">Skip to content</a>
@@ -19,84 +22,163 @@
       <ul class="nav-list">
         <li><a href="index.html" data-nav="home">Home</a></li>
         <li><a href="showroom.html" data-nav="showroom">Showroom</a></li>
-        <li><a href="howto.html" data-nav="howto">How to Use</a></li>
+        <li><a href="howtouse.html" data-nav="howtouse">How to Use</a></li>
         <li><a href="contribute.html" data-nav="contribute">Contribute</a></li>
       </ul>
     </nav>
   </header>
 
   <main id="main">
-    <div class="page-header">
-      <div class="container">
-        <h1>Contribute</h1>
-        <p>Want to showcase your own effect? Here's how to get it into the Showroom.</p>
-      </div>
-    </div>
+    <section class="page-header">
+      <h1>Contribute</h1>
+      <p>Want to showcase your own effect? Here's how to get it into the Showroom.</p>
+    </section>
 
-    <div class="container">
-      <section>
-        <h2>Overview</h2>
-        <p>HiC Showroom is open source. You can add your own HTML-in-Canvas component by opening a pull request on <a href="https://github.com/Amit-Sheen/hic-showroom" target="_blank" rel="noopener">GitHub</a>.</p>
-      </section>
+    <section class="usage-steps">
+      <h2>Overview</h2>
+      <p>
+        HiC Showroom is open source.
+        You can add your own HTML-in-Canvas component by opening a pull request on <a class="link" href="https://github.com/Amit-Sheen/hic-showroom" target="_blank" rel="noopener">GitHub</a>.
+        Sharing your work is a great way to contribute to the community, get feedback, and inspire others.
+      </p>
+    </section>
+    
+    <section class="usage-steps">
+      <h2>Step 1: Fork &amp; Clone</h2>
+      <p>Fork the repository and clone it locally.</p>
+      <pre><code>git clone https://github.com/YOUR-USERNAME/hic-showroom.git</code></pre>
+    </section>
+    
+    <section class="usage-steps">
+      <h2>Step 2: Create Your Component Folder</h2>
+      <p>Add a new folder under <code>components/</code> with your component's tag name (e.g. <code>components/my-component/</code>).</p>
+      <pre><code>components/
+├── my-component/
+│   ├── index.js
+│   ├── demo.html</code></pre>
+    </section>
+    
+    <section class="usage-steps">
+      <p>Required files:</p>
+      <ul>
+        <li><strong>index.js</strong> - Your web component class. Must export the class and register the custom element.</li>
+        <li><strong>demo.html</strong> - A standalone HTML page that showcases the effect.</li>
+      </ul>
+    </section>
+    
+    <section class="usage-steps">
+      <p>Optional files:</p>
+      <ul>
+        <li><strong>markup.md</strong> - You can add a markdown file that will be rendered in the Showroom next to the usage instructions. Great for providing additional context or tips for using your component.</li>
+        <li>You can include any additional files if your component or demo needs them (style, images, extra scripts, etc.).</li>
+      </ul>
+    </section>
 
-      <section>
-        <h2>Step 1 — Fork &amp; Clone</h2>
-        <p>Fork the repository and clone it locally.</p>
-        <pre><code>git clone https://github.com/YOUR-USERNAME/hic-showroom.git</code></pre>
-      </section>
-
-      <section>
-        <h2>Step 2 — Create Your Component Folder</h2>
-        <p>Add a new folder under <code>components/</code> with your component's tag name (e.g. <code>components/my-effect/</code>).</p>
-        <p>Required files:</p>
-        <ul>
-          <li><strong>index.js</strong> — Your web component class. Must export the class and register the custom element.</li>
-          <li><strong>demo.html</strong> — A standalone HTML page that showcases the effect.</li>
-          <li><strong>style.css</strong> — Styles for the demo content inside the component.</li>
-          <li><strong>instructions.md</strong> — Usage documentation displayed in the Showroom (see below).</li>
-        </ul>
-        <p>You can include additional files if your component needs them (images, extra scripts, etc.).</p>
-      </section>
-
-      <section>
-        <h2>Step 3 — Register in the Showroom</h2>
-        <p>Add an entry for your component in <code>showroom-data.js</code>:</p>
-        <pre><code>{
-  id: 'my-effect',
-  name: 'My Effect',
+    <section class="usage-steps">
+      <h2>Step 3: Register in the Showroom</h2>
+      <p>Add an entry for your component in <code>showroom-data.js</code>:</p>
+      <pre><code>{
+  id: 'my-component',
+  name: 'My Component',
   author: 'Your Name',
-  description: 'A short description of the visual effect.'
 }</code></pre>
-      </section>
+      <ul>
+        <li>The <code>id</code> should match your component's folder name and custom element tag.</li>
+        <!-- <li>The <code>description</code> is optional but recommended for providing a brief summary of your component.</li> -->
+      </ul>
+    </section>
 
-      <section>
-        <h2>Step 4 — Open a Pull Request</h2>
-        <p>Push your branch and open a PR against the main repository. That's it!</p>
-      </section>
+    <section class="usage-steps">
+      <p>Optional properties you can add to the showroom data entry:</p>
+      <pre><code>{
+  description: '...', // a brief summary of your component to show in the gallery
+  customization: [
+    {
+      attribute: 'data-speed', // the name of the attribute users can add to customize the effect
+      description: '...', // a brief description of what the attribute controls and how to use it
+      default: '10', // the default value for the attribute if users don't provide one
+    },
+    {
+      ... more customization attributes ...
+    }
+  ],
+  markdown: 'file.md', // the markdown file in your component folder to render in the showroom
+}</code></pre>
+    </section>
 
-      <section>
-        <h2>Writing instructions.md</h2>
-        <p>This file is rendered in the Showroom alongside your component's live preview. Make it useful for someone who wants to use your component on their own site.</p>
-        <p>Include the following:</p>
-        <ul>
-          <li><strong>Component name</strong> — as a heading.</li>
-          <li><strong>Author</strong> — your name or handle.</li>
-          <li><strong>What it does</strong> — a brief description of the visual effect.</li>
-          <li><strong>Usage example</strong> — a minimal HTML snippet showing how to use the component tag.</li>
-          <li><strong>External dependencies</strong> — if your component requires any external library (e.g. Three.js), list the CDN link and explain why it's needed.</li>
-          <li><strong>Configurable options</strong> — if your component accepts attributes or has adjustable parameters, document them.</li>
-        </ul>
-      </section>
-    </div>
+    <section class="usage-steps">
+      <h2>Step 4: Open a Pull Request</h2>
+      <p>Push your branch and open a PR against the <a class="link" href="https://github.com/Amit-Sheen/hic-showroom" target="_blank" rel="noopener">main repository</a>. That's it!</p>
+    </section>
+
+    <section class="hr"></section>
+
+    <section class="usage-steps">
+      <h2>Notes and Tips</h2>
+      <ul>
+        <li>
+          <strong>Use the boilerplate as a starting point.</strong>
+          The <a class="link" href="components/boilerplate.js" target="_blank" rel="noopener"><code>boilerplate.js</code></a> file in the <code>components/</code> folder has a clean, minimal structure that handles all the essentials: attribute transfer, content wrapping, canvas replacement, and resize observation. Start there and build your effect on top.
+        </li>
+        <li>
+          <strong>Always copy host attributes to the canvas.</strong>
+          Users will add classes, IDs, and data attributes to your component tag. Make sure they end up on the canvas so styling and customization still work after replacement.
+        </li>
+        <li>
+          <strong>Set the <code>layoutsubtree</code> attribute on the canvas.</strong>
+          This tells the browser that the canvas subtree is used for rendering, which is required for HTML-in-Canvas to work correctly.
+        </li>
+        <li>
+          <strong>Keep the content wrapper full-size.</strong>
+          Set <code>width: 100%</code> and <code>height: 100%</code> on the wrapper div so the user's content fills the canvas layout area.
+        </li>
+        <li>
+          <strong>Handle resize properly.</strong>
+          Use a <code>ResizeObserver</code> with <code>device-pixel-content-box</code> to keep the canvas backing store in sync with its layout size. This avoids blurry rendering on high-DPI screens.
+        </li>
+        <li>
+          <strong>Guard against duplicate mounts.</strong>
+          Use a flag like <code>_isMounted</code> in <code>connectedCallback</code> to prevent the pipeline from being set up more than once.
+        </li>
+        <li>
+          <strong>Export your class.</strong>
+          Always <code>export</code> the component class so it can be imported as a module. Register the custom element at the bottom with a <code>customElements.get</code> guard to avoid duplicate registration.
+        </li>
+        <li>
+          <strong>Keep it self-contained.</strong>
+          Your component should work with a single import — no external setup, no global state, no required build step. The simpler it is to use, the better.
+        </li>
+      </ul>
+    </section>  
+
+    <section class="usage-steps">
+      <h2>Need Help?</h2>
+      <p>
+        If you run into any issues, have questions about the API, or just want to bounce ideas before submitting - feel free to <a class="link" href="mailto:mail@amitsh.com" target="_blank" rel="noopener">reach out directly</a>.
+        I'm happy to help with anything from getting started to debugging tricky rendering issues. Don't hesitate.
+      </p>
+    </section>
+
   </main>
 
   <footer class="site-footer">
-    <div class="container">
-      <p>&copy; 2026 HiC Showroom. Built with the HTML-in-Canvas API.</p>
-    </div>
+    <p>The HiC Showroom.</p>
+    <p>Built with ❤ for the HTML-in-Canvas API by <a class="link" target="_blank" href="https://amitsh.com">Amit Sheen</a></p>
+    <p>For any questions, issues, or suggestions, please contact me by email: <a class="link" target="_blank" href="mailto:mail@amitsh.com">Mail@AmitSh.com</a></p>
+    <p>
+      If you are enjoying the project and would like to support it, consider showing some love by starring the
+      <a class="link" target="_blank" href="https://github.com/Amit-Sheen/hic-showroom">GitHub repo</a>
+      or
+      <a class="link" target="_blank" href="https://ko-fi.com/amit_sheen">buying me a coffee</a>
+      . Your support is greatly appreciated
+    </p>
   </footer>
 
   <script src="scripts/hic-check.js"></script>
   <script src="scripts/nav.js"></script>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <script src="./scripts/code-highlight.js"></script>
+
 </body>
 </html>

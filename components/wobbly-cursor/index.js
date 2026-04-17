@@ -25,7 +25,6 @@ export class WobblyCursor extends HTMLElement {
         this._canvas.setAttribute('layoutsubtree', '');
 
         this._contentWrapper = document.createElement('div');
-        this._contentWrapper.className = 'content';
         this._contentWrapper.style.width = '100%';
         this._contentWrapper.style.height = '100%';
 

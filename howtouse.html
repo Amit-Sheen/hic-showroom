@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>How to Use — HiC Showroom</title>
+  <meta name="description" content="Learn how to add HiC web components to your site.">
+  <link rel="stylesheet" href="styles/main.css">
+  <link rel="stylesheet" href="styles/pages/howtouse.css">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css">
+</head>
+
+<body>
+  <a href="#main" class="skip-link">Skip to content</a>
+
+  <header class="site-header">
+    <a href="index.html" class="site-logo">Hi<span>C</span></a>
+    <nav>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="Toggle navigation">
+        ☰
+      </button>
+      <ul class="nav-list">
+        <li><a href="index.html" data-nav="home">Home</a></li>
+        <li><a href="showroom.html" data-nav="showroom">Showroom</a></li>
+        <li><a href="howtouse.html" data-nav="howtouse">How to Use</a></li>
+        <li><a href="contribute.html" data-nav="contribute">Contribute</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+
+    <section class="page-header">
+      <h1>How to Use</h1>
+      <p>Add visual effects to your site in minutes. Pick a component, import it, and wrap your content.</p>
+    </section>
+
+    <section class="usage-steps">
+      <h2>1. Import the Component</h2>
+      <div class="usage-content">
+        <p>
+          Each component is a self-contained ES module that registers itself as a custom element. Just import it and
+          it's ready to use.
+        </p>
+  
+        <div>
+          <p>The easiest way is to import the component directly from the CDN:</p>
+          <pre><code>import 'https://esm.sh/hic-components/component-name';</code></pre>
+        </div>
+  
+        <div>
+          <p>Or load it as a script tag:</p>
+          <pre><code>&lt;script type="module" src="https://esm.sh/hic-components/component-name"&gt;&lt;/script&gt;</code></pre>
+        </div>
+  
+        <div>
+          <p>You can also install the library locally via npm:</p>
+          <pre><code>npm install hic-components</code></pre>
+          <pre><code>import 'hic-components/component-name';</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <section class="usage-steps">
+      <h2>2. Use It in Your HTML</h2>
+      <div class="usage-content">
+        <p>Wrap any content with the component tag. The effect will be applied to everything inside.</p>
+        <pre><code>&lt;component-name&gt;
+  &lt;!-- your content here --&gt;
+  &lt;h1&gt;Hello World&lt;/h1&gt;
+  &lt;p&gt;This content is now rendered in a canvas.&lt;/p&gt;
+&lt;/component-name&gt;</code></pre>
+      </div>
+    </section>
+
+    <section class="usage-steps">
+      <h2>3. Add Customization</h2>
+      <div class="usage-content customization-content">
+        <p>Many components support customization via attributes. Check the documentation for each component to see
+          available options.</p>
+        <pre><code>&lt;component-name data-option1="value1" data-option2="value2"&gt;
+  &lt;!-- your content here --&gt;
+&lt;/component-name&gt;</code></pre>
+      </div>
+    </section>
+
+    <section class="usage-steps">
+      <h2>4. That's It</h2>
+      <p>
+        You're all set! HiC components are designed to be easy to use and integrate seamlessly into your existing workflow.
+      </p>
+      <p>
+          Just import, wrap your content, and customize as needed. The HTML-in-Canvas API takes care of the rest, rendering your content with stunning visual effects while keeping it fully interactive and accessible.
+      </p>
+    </section>
+
+    <section class="hr"></section>
+
+    <section class="usage-steps">
+      <h2>The rendered result</h2>
+      <p>The <code>&lt;component-name&gt;</code> tag will be replaced by a canvas element. The canvas will contain one wrapper div that renders your content with the specified effect.</p>
+      <p>
+        All attributes on the original tag are transferred to the canvas, so you can use them for styling or customization.
+      </p>
+      <pre><code>&lt;!-- Your original HTML --&gt;
+&lt;component-name data-foo="bar" class="my-component"&gt;
+  &lt;!-- your content here --&gt;
+&lt;/component-name&gt;</code></pre>
+      <pre><code>&lt;!-- The rendered HTML --&gt;
+&lt;canvas data-foo="bar" class="my-component"&gt;
+  &lt;!-- a full size wrapper div to render your content --&gt;
+  &lt;div style="width: 100%; height: 100%;"&gt;
+    &lt;!-- your content here --&gt;
+  &lt;/div&gt;
+&lt;/canvas&gt;</code></pre>
+
+      <p>Your original HTML content remains fully interactive and accessible, while the canvas provides the visual enhancements.</p>
+
+    </section>
+
+    <section class="usage-steps">
+      <h2>Size</h2>
+      <p>
+        Note that a canvas is not a div, and it will NOT automatically size to fit its content.
+        You need to set the size of the canvas using CSS or by setting the <code>width</code> and <code>height</code> attributes on the original tag.
+      </p>
+      <pre><code>&lt;!-- Set size with attributes --&gt;
+&lt;component-name width="300" height="200"&gt;
+  &lt;!-- your content here --&gt;
+&lt;/component-name&gt;</code></pre>
+
+      <pre><code>&lt;component-name class="my-component"&gt;
+  &lt;!-- your content here --&gt;
+&lt;/component-name&gt;
+
+&lt;!-- Set size with CSS --&gt;
+.my-component {
+  width: 100%;
+  height: 400px;
+}</code></pre>
+
+
+    </section>
+
+    <section class="usage-steps">
+      <h2>A Word of Caution</h2>
+      <p>
+        The HTML-in-Canvas API is still an experimental technology. Browser support is limited, behavior may change between versions, and some edge cases are not yet fully resolved.
+      </p>
+      <p>
+        Use these components with care, and keep an eye on the API's evolution.
+      </p>
+      <p>
+        That said, it's a great time to experiment and explore what's possible.
+      </p>
+    </section>
+
+    <section class="usage-stepss">
+      <a href="showroom.html" class="button full">Explore the Showroom ⇾</a>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <p>The HiC Showroom.</p>
+    <p>Built with ❤ for the HTML-in-Canvas API by <a class="link" target="_blank" href="https://amitsh.com">Amit Sheen</a></p>
+    <p>For any questions, issues, or suggestions, please contact me by email: <a class="link" target="_blank" href="mailto:mail@amitsh.com">Mail@AmitSh.com</a></p>
+    <p>
+        If you are enjoying the project and would like to support it, consider showing some love by starring the
+        <a class="link" target="_blank" href="https://github.com/Amit-Sheen/hic-showroom">GitHub repo</a>
+        or
+        <a class="link" target="_blank" href="https://ko-fi.com/amit_sheen">buying me a coffee</a>
+        . Your support is greatly appreciated
+    </p>
+  </footer>
+
+  <script src="scripts/hic-check.js"></script>
+  <script src="scripts/nav.js"></script>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <script src="./scripts/code-highlight.js"></script>
+
+  <script src="./showroom-data.js"></script>
+  <script>
+    const hash = location.hash.slice(1);
+    if (hash) {
+
+      //check if the hash matches a component id
+      const component = showroomItems.find((c) => c.id === hash);
+
+      console.log('ssss', component);
+      if (component) {
+        document.querySelectorAll('code').forEach((block) => {
+          block.textContent = block.textContent.replaceAll('component-name', hash);
+        });
+
+        const h1 = document.querySelector('.page-header h1');
+        if (h1) {
+          h1.textContent = h1.textContent + " " + component.name;
+        }
+
+        if (component.customization && component.customization.length > 1) {
+
+          document.querySelector('.customization-content').innerHTML = `
+            <p>You can customize this component using the following options:</p>
+            <ul>
+              ${component.customization.map((c) => `<li>
+                <strong>${c.attribute}</strong>: ${c.description} (Default: ${c.default})
+              </li>`).join('')}
+            </ul>
+            <p>Example usage:</p>
+            <pre><code>&lt;${component.id} ${component.customization.map((c) => `${c.attribute}="${c.default}"`).join(' ')}&gt;
+  &lt;!-- Your content here --&gt;
+&lt;/${component.id}&gt;</code></pre>
+
+
+          `;
+        } else {
+          document.querySelector('.customization-content').innerHTML = `<p>No customization options available for this component.</p>`;
+        }
+
+      }
+
+    }
+  </script>
+</body>
+
+</html>

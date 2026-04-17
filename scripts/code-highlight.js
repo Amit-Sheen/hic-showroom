@@ -4,7 +4,22 @@
  */
 {
     const highlight = () => {
-        if (typeof hljs !== 'undefined') hljs.highlightAll();
+        if (typeof hljs !== 'undefined') {
+            document.querySelectorAll('pre code').forEach((block) => {
+                hljs.highlightElement(block);
+
+                const copyBtn = document.createElement('button');
+                copyBtn.className = 'copy-btn';
+                copyBtn.textContent = '📋';
+                copyBtn.addEventListener('click', () => {
+                    navigator.clipboard.writeText(block.textContent).then(() => {
+                        copyBtn.textContent = 'Copied!';
+                        setTimeout(() => (copyBtn.textContent = '📋'), 2000);
+                    });
+                });
+                block.appendChild(copyBtn);
+            });
+        }
     };
 
     if (document.readyState === 'complete') {

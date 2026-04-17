@@ -64,16 +64,12 @@ export class FireCanvas extends HTMLElement {
 
         this._ctx = this._canvas.getContext('2d', { willReadFrequently: true });
 
-        // this._resetBuffers();
-
         this._firstPaint = false;
         this._buffersSet = false;
 
-
-
         // Paint handler: reset and draw HTML content into the canvas.
         this._canvas.addEventListener('paint', () => {
-            console.log("PAINT", this._firstPaint);
+            // console.log("PAINT", this._firstPaint);
             
             this._ctx.reset();
             this._ctx.drawElementImage(this._contentWrapper, 0, 0);
@@ -144,8 +140,6 @@ export class FireCanvas extends HTMLElement {
     }
 
     _render() {
-        console.log("!!!!", this._firstPaint);
-        
         if (this._firstPaint && this._buffersSet) {
 
             for (let x = 1; x < this._canvas.width - 1; x++) {
