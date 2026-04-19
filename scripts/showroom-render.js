@@ -7,7 +7,7 @@ const createCard = (item) => {
     card.className = 'showroom-card';
 
     card.innerHTML = `
-        <div class="showroom-card_preview">
+        <div class="showroom-card_preview" id="${escapeHtml(item.id)}">
             <iframe
                 src="${COMPONENTS_BASE}/${item.id}/demo.html"
                 sandbox="allow-scripts allow-same-origin"
