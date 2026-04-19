@@ -1,0 +1,60 @@
+@import url("https://fonts.googleapis.com/css?family=Raleway:400,400i,700");
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Raleway, sans-serif;
+    background-color: #000;
+    color: #fff;
+    height: 100dvh;
+    overflow: clip;
+}
+
+canvas {
+    width: 100%; height: 100%;
+    background-color: #555;
+    
+    & > div {
+        display: grid;
+        place-items: center;
+        padding: 2em;
+        perspective: 800px;
+    }
+}
+
+.elastic-bulge {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5em;
+    transform: rotateX(45deg) rotate(-45deg);
+}
+
+h1 {
+    font-size: 5em;
+    font-weight: bold;
+    text-transform: uppercase;
+    text-align: center;
+    max-width: 12ch;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.5em;
+    
+    span {
+        display: grid;
+        place-items: center;
+        width: 3em;
+        height: 3em;
+        font-size: 2em;
+        font-weight: bold;
+        border: 0.25em solid #aaa;
+        border-radius: 0.5em;
+    }
+}

@@ -1,12 +1,4 @@
-/**
- * Each entry represents one showcased web component.
- * Fields:
- * - id: Unique identifier, used for file paths and element tags
- * - name: Display name shown in the showroom
- * - author: Creator's name shown in the showroom
- * - description: (optional) Short description shown in the showroom card
- */
-const showroomItems = [
+export const showroomItems = [
     {
         id: 'ripple-trails',
         name: 'Ripple Trails',
@@ -79,6 +71,29 @@ const showroomItems = [
                 attribute: 'data-strength',
                 description: 'Controls the intensity of the fire effect. Higher values will create a more intense and vibrant fire.',
                 default: '10',
+            },
+        ],
+        markdown: 'notes.md',
+    },
+    {
+        id: 'elastic-bulge',
+        name: 'Elastic Bulge',
+        author: 'Amit Sheen',
+        customization: [
+            {
+                attribute: 'data-strength',
+                description: 'Multiplier for the displacement intensity.',
+                default: '1'
+            },
+            {
+                attribute: 'data-radius',
+                description: 'Radius of the displacement area around the cursor, in pixels.',
+                default: '100'
+            },
+            {
+                attribute: 'data-blur',
+                description: 'Maximum blur size for the shadow layer, in pixels. Blur is strongest near the cursor and fades toward the edge.',
+                default: '5'
             },
         ],
         markdown: 'notes.md',

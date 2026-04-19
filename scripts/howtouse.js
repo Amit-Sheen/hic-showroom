@@ -1,10 +1,8 @@
-const hash = location.hash.slice(1);
+import { showroomItems } from '../showroom-data.js';
+import { fetchMarkdown, escapeHtml, highlightCodeBlocks } from './utils.js';
 
-const escapeHtml = (str) => {
-    const div = document.createElement('div');
-    div.appendChild(document.createTextNode(str));
-    return div.innerHTML;
-};
+window.addEventListener('load', highlightCodeBlocks);
+const hash = location.hash.slice(1);
 
 if (hash) {
 
@@ -21,8 +19,10 @@ if (hash) {
             h1.textContent = h1.textContent + " " + component.name;
         }
 
+        const customizationContent = document.querySelector('.customization-content');
+
         if (component.customization && component.customization.length > 0) {
-            document.querySelector('.customization-content').innerHTML = `
+            customizationContent.innerHTML = `
             <p>You can customize this component using the following options:</p>
             <ul>
                 ${component.customization.map((c) => `<li>
@@ -35,6 +35,24 @@ if (hash) {
 &lt;/${escapeHtml(component.id)}&gt;</code></pre>`;
         } else {
             document.querySelector('.customization-content').innerHTML = `<p>No customization options available for this component.</p>`;
+        }
+
+        if (component.markdown) {
+            fetchMarkdown(component.id, component.markdown).then((md) => {
+                if (!md) return;
+
+                const markdownSection = document.createElement('section');
+                markdownSection.className = 'usage-steps';
+                markdownSection.innerHTML = `
+                    <div class="usage-content">
+                        ${md}
+                    </div>
+                `;
+                
+                highlightCodeBlocks(markdownSection);
+
+                document.querySelector('.placeholder-markup').replaceWith(markdownSection);
+            });
         }
     }
 }

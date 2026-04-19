@@ -1,42 +1,8 @@
-const COMPONENTS_BASE = '../components';
-const IMPORT_BASE = 'https://esm.sh/hic-components';
-
-const escapeHtml = (str) => {
-    const div = document.createElement('div');
-    div.appendChild(document.createTextNode(str));
-    return div.innerHTML;
-};
-
-// Highlight code blocks and add copy buttons after card content is rendered
-const highlightCodeBlocks = (container) => {
-    if (typeof hljs === 'undefined') return;
-    container.querySelectorAll('pre code').forEach((block) => {
-        hljs.highlightElement(block);
-
-        const copyBtn = document.createElement('button');
-        copyBtn.className = 'copy-btn';
-        copyBtn.textContent = '📋';
-        copyBtn.addEventListener('click', () => {
-            navigator.clipboard.writeText(block.textContent).then(() => {
-                copyBtn.textContent = 'Copied!';
-                setTimeout(() => (copyBtn.textContent = '📋'), 2000);
-            });
-        });
-        block.parentElement.appendChild(copyBtn);
-    });
-};
-
-const fetchNotes = async (id, file) => {
-    try {
-        const res = await fetch(`${COMPONENTS_BASE}/${id}/${file}`);
-        if (!res.ok) return null;
-        return await res.text();
-    } catch {
-        return null;
-    }
-};
+import { showroomItems } from '../showroom-data.js';
+import { fetchMarkdown, escapeHtml, highlightCodeBlocks, COMPONENTS_BASE, IMPORT_BASE } from './utils.js';
 
 const createCard = (item) => {
+    
     const card = document.createElement('article');
     card.className = 'showroom-card';
 
@@ -90,21 +56,15 @@ const createCard = (item) => {
 
     // Fetch and render markdown if available
     if (item.markdown) {
-        fetchNotes(item.id, item.markdown).then((md) => {
-            if (!md) {
-                return;
-            }
+        fetchMarkdown(item.id, item.markdown).then((md) => {
+            if (!md) return;
 
             const notesSection = document.createElement('div');
             notesSection.className = 'showroom-card_markup';
+            notesSection.innerHTML = md;
+            
+            highlightCodeBlocks(notesSection);
 
-            if (typeof marked !== 'undefined') {
-                marked.use({ renderer: { html: () => '' } });
-                notesSection.innerHTML = marked.parse(md);
-                highlightCodeBlocks(notesSection);
-            } else {
-                notesSection.textContent = md;
-            }
             card.querySelector('.showroom-card_info').appendChild(notesSection);
         });
     }
