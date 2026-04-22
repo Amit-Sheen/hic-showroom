@@ -121,4 +121,27 @@ export const showroomItems = [
             },
         ],
     },
+    {
+        id: 'rain-drops',
+        name: 'Rain Drops',
+        author: 'Amit Sheen',
+        description: 'Simulates gentle raindrops falling at random positions — each drop creates a subtle expanding ripple and an organic noise-shaped wet spot that slowly fades away.',
+        customization: [
+            {
+                attribute: 'data-frequency',
+                description: 'Average number of drops per second.',
+                default: '1',
+            },
+            {
+                attribute: 'data-strength',
+                description: 'Controls the ripple displacement intensity and the darkness of the wet spot.',
+                default: '1',
+            },
+            {
+                attribute: 'data-fade',
+                description: 'Controls how quickly the wet spot fades away. Higher values make it disappear faster.',
+                default: '1',
+            },
+        ],
+    },
 ];
