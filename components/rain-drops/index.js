@@ -4,6 +4,7 @@ export class RainDrops extends HTMLElement {
         this._canvas = null;
         this._contentWrapper = null;
         this._observer = null;
+        this._onPointerDown = null;
         this._isMounted = false;
     }
 
@@ -25,9 +26,6 @@ export class RainDrops extends HTMLElement {
     disconnectedCallback() {}
 
     _replaceHostWithCanvas() {
-        for (const attr of Array.from(this.attributes)) {
-            this._canvas.setAttribute(attr.name, attr.value);
-        }
         this._canvas.setAttribute('layoutsubtree', '');
 
         this._contentWrapper = document.createElement('div');
@@ -46,19 +44,30 @@ export class RainDrops extends HTMLElement {
         const canvas = this._canvas;
         const gl = canvas.getContext('webgl2');
 
-        const frequency = parseFloat(canvas.getAttribute('data-frequency')) || 4;
-        const strength  = parseFloat(canvas.getAttribute('data-strength'))  || 3;
-        const fade      = parseFloat(canvas.getAttribute('data-fade'))      || 1;
+        // Effect controls
+        const DROP_DENSITY_PER_SEC_PER_100PX = 0.05;
+        const DENSITY_REFERENCE_PX = 100;
+        const DENSITY_REFERENCE_AREA = DENSITY_REFERENCE_PX * DENSITY_REFERENCE_PX;
 
-        // Derived constants
-        const rippleLifetime  = 2.2;           // seconds — how long ripple ring lasts
-        const rippleSpeed     = 120.0;         // px/s — ring expansion speed
-        const rippleWidth     = 0.012;         // controls ring thinness (higher = thinner)
-        const displacePx      = 17.0 * strength;
-        const spotSigma       = 55.0;          // base wet-spot radius in px
-        const spotDarkness    = 0.05 * strength;
-        const fadeRate        = 0.28 * fade;   // per-second exp decay of wet spot
-        const warpAmount      = 22.0;          // px — noise warp strength
+        const RIPPLE_LIFETIME_SEC = 6.0;
+        const RIPPLE_SPEED_PX_PER_SEC = 42.0;
+        const RIPPLE_FRONT_THINNESS = 1.0;
+        const RIPPLE_DISPLACEMENT_PX = 42.0;
+        const RIPPLE_DECAY_RATE = 2.0;
+
+        const FROST_BLUR_PX = 2.6;
+        const FROST_DESATURATION = 0.08;
+        const SHADING_STRENGTH = 1.4;
+
+        // Derived values passed to shader
+        const rippleLifetime = RIPPLE_LIFETIME_SEC;
+        const rippleSpeed = RIPPLE_SPEED_PX_PER_SEC;
+        const rippleWidth = RIPPLE_FRONT_THINNESS;
+        const displacePx = RIPPLE_DISPLACEMENT_PX;
+        const rippleDecay = RIPPLE_DECAY_RATE;
+        const frostBlurPx = FROST_BLUR_PX;
+        const frostDesat = FROST_DESATURATION;
+        const shadingStrength = SHADING_STRENGTH;
 
         // 1. Shaders
         const vsSource = `
@@ -72,82 +81,115 @@ export class RainDrops extends HTMLElement {
             uniform sampler2D u;
             uniform float uTime;
             uniform vec2  uResolution;
-            uniform vec2  uDropPos[24];
-            uniform float uDropTime[24];
-            uniform float uDropSeed[24];
+            uniform vec2  uDropPos[128];
+            uniform float uDropTime[128];
 
             uniform float uRippleLifetime;
             uniform float uRippleSpeed;
             uniform float uRippleWidth;
             uniform float uDisplacePx;
-            uniform float uSpotSigma;
-            uniform float uSpotDarkness;
-            uniform float uFadeRate;
-            uniform float uWarpAmount;
-
-            // value noise
-            float hash(vec2 p) {
-                return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453);
-            }
-            float noise(vec2 p) {
-                vec2 i = floor(p);
-                vec2 f = fract(p);
-                vec2 s = f * f * (3.0 - 2.0 * f);
-                return mix(
-                    mix(hash(i),                  hash(i + vec2(1.0, 0.0)), s.x),
-                    mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), s.x),
-                    s.y
-                );
-            }
+            uniform float uRippleDecay;
+            uniform float uFrostBlurPx;
+            uniform float uFrostDesat;
+            uniform float uShadingStrength;
 
             void main() {
                 vec2 uv     = v;
                 vec2 fragPx = uv * uResolution;
+                float edgeSoftPx = 10.0;
+                float trainFreq = 0.40;
+                float trainDecay = 0.055;
+                float frontSoftPx = 12.0;
+                float trainWeight = 0.85;
+                float frontWeight = 0.55;
+                float sharpTrainGain = 0.70;
+                float sharpFillGain = 0.90;
+                float maskLow = 0.04;
+                float maskHigh = 0.58;
 
-                vec2  totalOffsetPx = vec2(0.0);
-                float totalDarken   = 0.0;
+                vec2 totalOffsetPx = vec2(0.0);
+                float sharpMask = 0.0;
 
-                for (int i = 0; i < 24; i++) {
+                for (int i = 0; i < 128; i++) {
                     float age = uTime - uDropTime[i];
-                    if (age < 0.0 || age > uRippleLifetime + 8.0) continue;
+                    if (age < 0.0 || age > uRippleLifetime + 0.75) continue;
 
                     vec2  centerPx = uDropPos[i] * uResolution;
                     vec2  deltaPx  = fragPx - centerPx;
                     float distPx   = length(deltaPx);
                     vec2  dir      = distPx > 0.001 ? (deltaPx / distPx) : vec2(0.0);
 
-                    // Ripple ring
+                    // Primary ripple ring
                     if (age < uRippleLifetime) {
                         float radius   = age * uRippleSpeed;
                         float ringDist = distPx - radius;
-                        float ring     = exp(-ringDist * ringDist * uRippleWidth);
-                        float timeFade = exp(-age * (2.8 / uRippleLifetime));
-                        totalOffsetPx += dir * ring * timeFade * uDisplacePx;
+                        float timeFade = exp(-age * (uRippleDecay / uRippleLifetime));
+
+                        // Concentric wave train inside the expanding front.
+                        float behind = max(0.0, radius - distPx);
+                        float inside = 1.0 - smoothstep(radius - frontSoftPx, radius + frontSoftPx, distPx);
+                        float train = sin(behind * trainFreq) * exp(-behind * trainDecay);
+                        float frontRing = exp(-ringDist * ringDist * uRippleWidth);
+                        float amp = (train * trainWeight + frontRing * frontWeight) * inside * timeFade;
+                        totalOffsetPx += dir * amp * uDisplacePx;
+                        sharpMask += abs(train) * inside * timeFade * sharpTrainGain;
                     }
 
-                    // Wet spot (noise-warped)
-                    float seed   = uDropSeed[i];
-                    // warp the delta vector using 2D noise so the spot is irregular
-                    vec2 noiseUv = deltaPx * 0.015 + vec2(seed, seed * 1.618);
-                    float nx = noise(noiseUv) - 0.5;
-                    float ny = noise(noiseUv + vec2(3.7, 1.9)) - 0.5;
-                    vec2 warped  = deltaPx + vec2(nx, ny) * uWarpAmount;
+                    // Sharp interior follows ripple size and fades out continuously as it grows.
+                    if (age >= 0.0 && age <= uRippleLifetime) {
+                        float life01 = clamp(age / uRippleLifetime, 0.0, 1.0);
+                        float fillRadius = age * uRippleSpeed;
+                        float fadeOut = 1.0 - smoothstep(0.0, 1.0, life01);
+                        float fill = 1.0 - smoothstep(fillRadius - edgeSoftPx, fillRadius + edgeSoftPx, distPx);
+                        sharpMask += fill * fadeOut * sharpFillGain;
+                    }
 
-                    float sigma2   = uSpotSigma * uSpotSigma;
-                    float spotFall = exp(-dot(warped, warped) / sigma2);
-                    float spotFade = exp(-age * uFadeRate);
-                    totalDarken   += spotFall * spotFade * uSpotDarkness;
                 }
 
                 // Apply UV displacement (ripple)
                 totalOffsetPx = clamp(totalOffsetPx, vec2(-uDisplacePx), vec2(uDisplacePx));
                 vec2 sampleUv = uv + (totalOffsetPx / uResolution);
 
-                vec4 color = texture2D(u, clamp(sampleUv, 0.0, 1.0));
+                // Global frosted window: smooth blur to avoid mip-level blockiness.
+                vec2 px = vec2(1.0) / uResolution;
+                vec2 b = px * uFrostBlurPx;
+                vec4 blurred = vec4(0.0);
+                blurred += texture2D(u, clamp(uv + vec2(0.0, 0.0), 0.0, 1.0)) * 0.18;
+                blurred += texture2D(u, clamp(uv + vec2( b.x, 0.0), 0.0, 1.0)) * 0.11;
+                blurred += texture2D(u, clamp(uv + vec2(-b.x, 0.0), 0.0, 1.0)) * 0.11;
+                blurred += texture2D(u, clamp(uv + vec2(0.0,  b.y), 0.0, 1.0)) * 0.11;
+                blurred += texture2D(u, clamp(uv + vec2(0.0, -b.y), 0.0, 1.0)) * 0.11;
+                blurred += texture2D(u, clamp(uv + vec2( b.x,  b.y), 0.0, 1.0)) * 0.07;
+                blurred += texture2D(u, clamp(uv + vec2(-b.x,  b.y), 0.0, 1.0)) * 0.07;
+                blurred += texture2D(u, clamp(uv + vec2( b.x, -b.y), 0.0, 1.0)) * 0.07;
+                blurred += texture2D(u, clamp(uv + vec2(-b.x, -b.y), 0.0, 1.0)) * 0.07;
+                blurred += texture2D(u, clamp(uv + vec2( 1.9 * b.x, 0.8 * b.y), 0.0, 1.0)) * 0.05;
+                blurred += texture2D(u, clamp(uv + vec2(-1.9 * b.x, -0.8 * b.y), 0.0, 1.0)) * 0.05;
+                float blurLum = dot(blurred.rgb, vec3(0.299, 0.587, 0.114));
+                blurred.rgb = mix(blurred.rgb, vec3(blurLum), uFrostDesat);
 
-                // Apply wet-spot darkening on top
-                totalDarken = clamp(totalDarken, 0.0, 0.92);
-                color.rgb  *= (1.0 - totalDarken);
+                // Drops locally recover a sharper refracted sample on top of frosted base.
+                vec4 refracted = texture2D(u, clamp(sampleUv, 0.0, 1.0));
+                float mask = smoothstep(maskLow, maskHigh, sharpMask);
+                vec4 color = mix(blurred, refracted, mask);
+
+                // Subtle depth lighting so ripples read better on smooth backgrounds.
+                vec3 lumW = vec3(0.299, 0.587, 0.114);
+                vec2 lightDir = normalize(vec2(-0.82, -0.46));
+                vec2 shadeStep = px * 2.0;
+                float lA = dot(texture2D(u, clamp(sampleUv - lightDir * shadeStep, 0.0, 1.0)).rgb, lumW);
+                float lB = dot(texture2D(u, clamp(sampleUv + lightDir * shadeStep, 0.0, 1.0)).rgb, lumW);
+                float emboss = (lA - lB) * (0.95 * uShadingStrength);
+
+                float flowLen = length(totalOffsetPx);
+                float depth = mask * clamp(flowLen / (uDisplacePx + 0.0001), 0.0, 1.0);
+                vec2 flowN = flowLen > 0.0001 ? (totalOffsetPx / flowLen) : vec2(0.0, -1.0);
+                float spec = pow(clamp(dot(flowN, -lightDir) * 0.5 + 0.5, 0.0, 1.0), 3.4) * depth * (0.18 * uShadingStrength);
+
+                color.rgb += emboss * depth * vec3(0.34, 0.37, 0.43);
+                color.rgb += vec3(spec);
+                color.rgb -= vec3(depth * (0.048 * uShadingStrength));
+                color.rgb = clamp(color.rgb, 0.0, 1.0);
 
                 gl_FragColor = color;
             }
@@ -176,35 +218,36 @@ export class RainDrops extends HTMLElement {
         const uResolution       = gl.getUniformLocation(program, 'uResolution');
         const uDropPos          = gl.getUniformLocation(program, 'uDropPos');
         const uDropTime         = gl.getUniformLocation(program, 'uDropTime');
-        const uDropSeed         = gl.getUniformLocation(program, 'uDropSeed');
         const uRippleLifetime   = gl.getUniformLocation(program, 'uRippleLifetime');
         const uRippleSpeed      = gl.getUniformLocation(program, 'uRippleSpeed');
         const uRippleWidth      = gl.getUniformLocation(program, 'uRippleWidth');
         const uDisplacePx       = gl.getUniformLocation(program, 'uDisplacePx');
-        const uSpotSigma        = gl.getUniformLocation(program, 'uSpotSigma');
-        const uSpotDarkness     = gl.getUniformLocation(program, 'uSpotDarkness');
-        const uFadeRate         = gl.getUniformLocation(program, 'uFadeRate');
-        const uWarpAmount       = gl.getUniformLocation(program, 'uWarpAmount');
+        const uRippleDecay      = gl.getUniformLocation(program, 'uRippleDecay');
+        const uFrostBlurPx      = gl.getUniformLocation(program, 'uFrostBlurPx');
+        const uFrostDesat       = gl.getUniformLocation(program, 'uFrostDesat');
+        const uShadingStrength  = gl.getUniformLocation(program, 'uShadingStrength');
 
         // Upload static uniforms once
         gl.uniform1f(uRippleLifetime,  rippleLifetime);
         gl.uniform1f(uRippleSpeed,     rippleSpeed);
         gl.uniform1f(uRippleWidth,     rippleWidth);
         gl.uniform1f(uDisplacePx,      displacePx);
-        gl.uniform1f(uSpotSigma,       spotSigma);
-        gl.uniform1f(uSpotDarkness,    spotDarkness);
-        gl.uniform1f(uFadeRate,        fadeRate);
-        gl.uniform1f(uWarpAmount,      warpAmount);
+        gl.uniform1f(uRippleDecay,     rippleDecay);
+        gl.uniform1f(uFrostBlurPx,     frostBlurPx);
+        gl.uniform1f(uFrostDesat,      frostDesat);
+        gl.uniform1f(uShadingStrength, shadingStrength);
 
         // 5. Texture
         gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
         gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
 
         // 6. Drop state (circular buffer)
-        const MAX_DROPS = 24;
+        const MAX_DROPS = 128;
         const dropPos  = new Float32Array(MAX_DROPS * 2);
         const dropTime = new Float32Array(MAX_DROPS);
-        const dropSeed = new Float32Array(MAX_DROPS);
 
         for (let i = 0; i < MAX_DROPS; i++) {
             dropTime[i] = -1000;
@@ -214,17 +257,33 @@ export class RainDrops extends HTMLElement {
         const startTime = performance.now();
         let lastNow = startTime;
 
-        function spawnDrop(nowSeconds) {
+        function spawnDropAt(u, v, nowSeconds) {
             const i = dropHead;
-            const margin = 0.08;
-            dropPos[i * 2]     = margin + Math.random() * (1 - 2 * margin);
-            dropPos[i * 2 + 1] = margin + Math.random() * (1 - 2 * margin);
+            dropPos[i * 2]     = Math.min(1.0, Math.max(0.0, u));
+            dropPos[i * 2 + 1] = Math.min(1.0, Math.max(0.0, v));
             dropTime[i] = nowSeconds;
-            dropSeed[i] = Math.random() * 100.0;
             dropHead = (dropHead + 1) % MAX_DROPS;
         }
 
+        function spawnDrop(nowSeconds) {
+            const margin = 0.08;
+            const u = margin + Math.random() * (1 - 2 * margin);
+            const v = margin + Math.random() * (1 - 2 * margin);
+            spawnDropAt(u, v, nowSeconds);
+        }
+
         const contentWrapper = this._contentWrapper;
+
+        this._onPointerDown = (event) => {
+            const rect = canvas.getBoundingClientRect();
+            if (!rect.width || !rect.height) return;
+
+            const u = (event.clientX - rect.left) / rect.width;
+            const v = (event.clientY - rect.top) / rect.height;
+            const nowSeconds = (performance.now() - startTime) * 0.001;
+            spawnDropAt(u, v, nowSeconds);
+        };
+        canvas.addEventListener('pointerdown', this._onPointerDown);
 
         function render() {
             if (!canvas.isConnected) return;
@@ -234,8 +293,10 @@ export class RainDrops extends HTMLElement {
             const deltaTime = (now - lastNow) * 0.001;
             lastNow = now;
 
-            // Poisson spawn
-            if (Math.random() < frequency * deltaTime) {
+            // Poisson spawn scaled by canvas area
+            const areaPx = Math.max(1, canvas.width * canvas.height);
+            const spawnRate = DROP_DENSITY_PER_SEC_PER_100PX * (areaPx / DENSITY_REFERENCE_AREA);
+            if (Math.random() < spawnRate * deltaTime) {
                 spawnDrop(elapsed);
             }
 
@@ -246,7 +307,6 @@ export class RainDrops extends HTMLElement {
             gl.uniform2f(uResolution, canvas.width, canvas.height);
             gl.uniform2fv(uDropPos,  dropPos);
             gl.uniform1fv(uDropTime, dropTime);
-            gl.uniform1fv(uDropSeed, dropSeed);
 
             gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
 
