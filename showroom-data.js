@@ -121,4 +121,10 @@ export const showroomItems = [
             },
         ],
     },
+    {
+        id: 'rain-drops',
+        name: 'Rain Drops',
+        author: 'Amit Sheen',
+        markdown: 'notes.md',
+    },
 ];

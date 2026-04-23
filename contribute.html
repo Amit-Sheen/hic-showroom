@@ -44,6 +44,8 @@
       </p>
     </section>
     
+    <section class="hr"></section>
+
     <section class="usage-steps">
       <h2>Step 1: Fork &amp; Clone</h2>
       <p>Fork the repository and clone it locally.</p>
@@ -161,6 +163,30 @@
         </li>
       </ul>
     </section>  
+
+    <section class="hr"></section>
+
+    <section class="usage-steps">
+      <h2>Added Scripts</h2>
+      <p>
+        Demo pages are standalone, so we strongly recommend adding a small usability layer.
+      </p>
+      <pre><code>&lt;script src="/scripts/hic-check.js"&gt;&lt;/script&gt;
+&lt;script src="/scripts/add-demo-header.js"&gt;&lt;/script&gt;</code></pre>
+      <ul>
+        <li>
+          <strong><code>scripts/hic-check.js</code></strong> - Checks whether the browser supports the HiC API and, if not, sends users to <code>unsupported.html</code> with clear guidance.
+        </li>
+        <li>
+          <strong><code>scripts/add-demo-header.js</code></strong> - Adds a simple header with a link back to the Showroom.
+        </li>
+      </ul>
+      <p>
+        These scripts are optional, but they help users recover gracefully on unsupported browsers and always provide a clear way back to the Showroom.
+      </p>
+    </section>
+
+    <section class="hr"></section>
 
     <section class="usage-steps">
       <h2>Need Help?</h2>

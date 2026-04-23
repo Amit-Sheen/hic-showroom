@@ -14,7 +14,7 @@ const createCard = (item) => {
                 loading="lazy"
                 title="Live preview of ${escapeHtml(item.name)}"
             ></iframe>
-            <a href="${COMPONENTS_BASE}/${item.id}/demo.html" target="_blank" rel="noopener" class="showroom-card_open"></a>
+            <a href="${COMPONENTS_BASE}/${item.id}/demo.html" class="showroom-card_open"></a>
         </div>
         <div class="showroom-card_bar">
             <div>
