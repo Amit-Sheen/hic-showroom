@@ -153,7 +153,7 @@ export class ElasticBulge extends HTMLElement {
 
         const contentWrapper = this._contentWrapper;
         function render() {
-            gl.texElementImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, contentWrapper);
+            gl.texElementImage2D(gl.TEXTURE_2D, gl.RGBA8, contentWrapper);
             gl.uniform2f(mouseLoc, mouseX, mouseY);
             gl.uniform2f(resLoc, canvas.width, canvas.height);
             gl.uniform1f(radiusLoc, radius);

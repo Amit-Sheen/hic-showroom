@@ -98,7 +98,7 @@ export class BasicGradient extends HTMLElement {
 
         const contentWrapper = this._contentWrapper;
         function render() {
-            gl.texElementImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, contentWrapper);
+            gl.texElementImage2D(gl.TEXTURE_2D, gl.RGBA8, contentWrapper);
             gl.uniform3f(tintLeftLocation, tintLeft[0], tintLeft[1], tintLeft[2]);
             gl.uniform3f(tintRightLocation, tintRight[0], tintRight[1], tintRight[2]);
             gl.uniform2f(dirLocation, Math.cos(angle), Math.sin(angle));

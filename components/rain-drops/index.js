@@ -301,7 +301,7 @@ export class RainDrops extends HTMLElement {
             }
 
             gl.clear(gl.COLOR_BUFFER_BIT);
-            gl.texElementImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, contentWrapper);
+            gl.texElementImage2D(gl.TEXTURE_2D, gl.RGBA8, contentWrapper);
 
             gl.uniform1f(uTime, elapsed);
             gl.uniform2f(uResolution, canvas.width, canvas.height);

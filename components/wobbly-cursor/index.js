@@ -156,7 +156,8 @@ export class WobblyCursor extends HTMLElement {
             const elapsed = (now - startTime) * 0.001;
 
             gl.clear(gl.COLOR_BUFFER_BIT);
-            gl.texElementImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, contentWrapper);
+            gl.texElementImage2D(gl.TEXTURE_2D, gl.RGBA8, contentWrapper);
+            // gl.texElementImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, contentWrapper);
             gl.uniform2f(mouseLocation, mouseX, mouseY);
             gl.uniform1f(timeLocation, elapsed);
             gl.uniform1f(moveLocation, moveStrength);
